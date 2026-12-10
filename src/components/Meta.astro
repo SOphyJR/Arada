@@ -1,67 +1,41 @@
 ---
 import { getImage } from 'astro:assets';
-import { OG, SEO, SITE } from '@data/constants';
+import { OG, getLocalizedSite } from '@data/constants';
+import { getLangFromUrl, getLocalizedPath } from '@utils/i18n';
 import faviconSvgSrc from '@images/icon.svg';
 import faviconSrc from '@images/icon.png';
 
-// Default properties for the Meta component. These values are used if props are not provided.
-// 'meta' sets a default description meta tag to describe the page content.
-// 'structuredData' defines default structured data in JSON-LD format to enhance search engine understanding of the page (for SEO purposes).
-const defaultProps = {
-  meta: SITE.description,
-  structuredData: SEO.structuredData,
-  customDescription: null,
-  customOgTitle: null,
-};
+const lang = getLangFromUrl(Astro.url);
+const siteData = getLocalizedSite(lang);
 
-// Extract props with default values assigned from defaultProps. Values can be overridden when the component is used.
-// For example:
-// <MainLayout title="Custom Title" meta="Custom description." />
 const {
-  meta = defaultProps.meta,
-  structuredData = defaultProps.structuredData,
-  customDescription = defaultProps.customDescription,
-  customOgTitle = defaultProps.customOgTitle,
+  meta = siteData.description,
+  structuredData,
+  customDescription = null,
+  customOgTitle = null,
 } = Astro.props;
 
-// Use custom description if provided, otherwise use default meta
 const description = customDescription || meta;
-// Use custom OG title if provided, otherwise use default OG title
-const ogTitle = customOgTitle || OG.title;
-const ogDescription = customDescription || OG.description;
+const ogTitle = customOgTitle || `${siteData.title} — ${siteData.tagline}`;
+const ogDescription = customDescription || siteData.description;
 
-// Define the metadata for your website and individual pages
-const siteURL = `${Astro.site}`; // Set the website URL in astro.config.mjs
-const author = SITE.author;
+const siteBase = (Astro.site ? Astro.site.toString() : Astro.url.origin).replace(
+  /\/$/,
+  ''
+);
 const canonical = new URL(Astro.url.pathname, Astro.site || Astro.url.origin)
   .href;
-const basePath = Astro.url.pathname;
 const socialImageRes = await getImage({
   src: OG.image,
   width: 1200,
-  height: 600,
+  height: 630,
 });
-const socialImage = Astro.url.origin + socialImageRes.src; // Get the full URL of the image (https://stackoverflow.com/a/9858694)
+const socialImage = Astro.url.origin + socialImageRes.src;
 
-const languages: { [key: string]: string } = {
-  en: '',
-  fr: 'fr',
-};
+const fullPath = Astro.url.pathname;
+const enHref = `${siteBase}${getLocalizedPath(fullPath, 'en')}`;
+const amHref = `${siteBase}${getLocalizedPath(fullPath, 'am')}`;
 
-function createHref(lang: string, prefix: string, path: string): string {
-  // Remove any existing language prefix
-  const cleanPath = path.replace(/^\/(fr|en)\//, '/');
-
-  // Add the correct language prefix if needed
-  const basePath = prefix ? `/${prefix}${cleanPath}` : cleanPath;
-  const normalizedBasePath = basePath.replace(/\/\/+/g, '/');
-
-  return `${siteURL.slice(0, -1)}${normalizedBasePath}`;
-}
-
-const fullPath: string = Astro.url.pathname;
-
-// Generate and optimize the favicon images
 const faviconSvg = await getImage({
   src: faviconSvgSrc,
   format: 'svg',
@@ -76,9 +50,6 @@ const appleTouchIcon = await getImage({
 ---
 
 {
-  /*  Inject structured data into the page if provided. This data is formatted as JSON-LD, a method recommended by Google for structured data pass:
-     https://developers.google.com/search/docs/advanced/structured-data/intro-structured-data */
-}{
   structuredData && (
     <script
       type="application/ld+json"
@@ -86,54 +57,41 @@ const appleTouchIcon = await getImage({
     />
   )
 }
-{/* Define the character set, description, author, and viewport settings */}
 <meta charset="utf-8" />
 <meta content={description} name="description" />
-<meta name="web_author" content={author} />
+<meta name="web_author" content={siteData.author} />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 <link rel="canonical" href={canonical} />
-{
-  Object.entries(languages).map(([lang, prefix]) => {
-    const cleanPath = fullPath.replace(/^\/(fr|en)\//, '/');
-    const href = createHref(lang, prefix, cleanPath);
-    return <link rel="alternate" hreflang={lang} href={href} />;
-  })
-}
+<link rel="alternate" hreflang="en" href={enHref} />
+<link rel="alternate" hreflang="am" href={amHref} />
+<link rel="alternate" hreflang="x-default" href={enHref} />
 
-{/* Facebook Meta Tags */}
-<meta
-  property="og:locale"
-  content={basePath.startsWith('/fr') ? 'fr_FR' : 'en_US'}
-/>
-<meta property="og:url" content={siteURL} />
+{/* Open Graph Meta Tags */}
+<meta property="og:locale" content={lang === 'am' ? 'am_ET' : 'en_US'} />
+<meta property="og:url" content={canonical} />
 <meta property="og:type" content="website" />
 <meta property="og:title" content={ogTitle} />
-<meta property="og:site_name" content={SITE.title} />
+<meta property="og:site_name" content={siteData.title} />
 <meta property="og:description" content={ogDescription} />
 <meta property="og:image" content={socialImage} />
 <meta content="1200" property="og:image:width" />
-<meta content="600" property="og:image:height" />
+<meta content="630" property="og:image:height" />
 <meta content="image/png" property="og:image:type" />
 
 {/* Twitter Meta Tags */}
 <meta name="twitter:card" content="summary_large_image" />
-<meta property="twitter:domain" content={siteURL} />
-<meta property="twitter:url" content={siteURL} />
 <meta name="twitter:title" content={ogTitle} />
 <meta name="twitter:description" content={ogDescription} />
 <meta name="twitter:image" content={socialImage} />
 
-{/* Links to the webmanifest and sitemap */}
 <link rel="manifest" href="/manifest.json" />
-{/* https://docs.astro.build/en/guides/integrations-guide/sitemap/ */}
 <link rel="sitemap" href="/sitemap-index.xml" />
 
-{/* Links for favicons */}
+{/* Favicons */}
 <link href="/favicon.ico" rel="icon" sizes="any" type="image/x-icon" />
 <link href={faviconSvg.src} rel="icon" type="image/svg+xml" sizes="any" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link href={appleTouchIcon.src} rel="apple-touch-icon" />
 <link href={appleTouchIcon.src} rel="shortcut icon" />
-{/* Set theme color */}
-<meta name="theme-color" content="#facc15" />
+<meta name="theme-color" content="#0E5E66" />

@@ -1,0 +1,198 @@
+{
+  "site": { "name": "Arada Sub-City Administration", "short": "Arada", "tagline": "Serving the historic heart of Addis Ababa", "description": "Official information portal of Arada Sub-City Administration, Addis Ababa — services, offices, woredas, news and digital services." },
+  "nav": { "home": "Home", "services": "Services", "about": "About", "news": "News", "contact": "Contact", "login": "Staff Portal", "language": "Language", "guide": "Service Guide" },
+  "hero": {
+    "title": "Serving the Heart of Addis Ababa",
+    "subtitle": "Arada Sub-City Administration brings public services closer to residents, businesses and visitors — from Piassa to Arat Kilo.",
+    "ctaPrimary": "Explore Services",
+    "ctaSecondary": "Contact Us",
+    "trust": "Serving residents since the founding of the city",
+    "imageAlt": "Historic Piassa street in Addis Ababa with arched verandas, trees and clean sidewalks"
+  },
+  "stats": [
+    { "value": "1887", "label": "Founded with the city of Addis Ababa" },
+    { "value": "226k+", "label": "Residents (2011 census figure)" },
+    { "value": "≈2,444 m", "label": "Average elevation" },
+    { "value": "5", "label": "Neighbouring sub-cities" }
+  ],
+  "partners": { "title": "Working Together", "subtitle": "In partnership with city institutions serving Arada residents.", "items": ["Addis Ababa City Administration", "Addis Ababa University", "Ethio Telecom", "Addis Ababa Police Commission"] },
+  "services": {
+    "title": "Public Services",
+    "subtitle": "Find the office you need and what to bring.",
+    "items": [
+      { "icon": "id-card", "title": "Civil Registration & Residency ID", "text": "Birth, marriage and death registration, residency ID issuance and renewal." },
+      { "icon": "building", "title": "Land & Building Permits", "text": "Construction permits, land administration and title-related services." },
+      { "icon": "briefcase", "title": "Trade & Business Licensing", "text": "New trade licences, renewals and business registration support." },
+      { "icon": "users", "title": "Jobs & Enterprise Development", "text": "Support for small and micro enterprises, youth and job seekers." },
+      { "icon": "heart", "title": "Health Services", "text": "Health centres, community health programs and public health campaigns." },
+      { "icon": "book", "title": "Education", "text": "Public schools, adult education and student support across the sub-city." },
+      { "icon": "leaf", "title": "Sanitation & Green Spaces", "text": "Waste collection, beautification and urban agriculture programs." },
+      { "icon": "shield", "title": "Peace & Security", "text": "Community safety coordination with woreda and city security bodies." }
+    ]
+  },
+  "digital": {
+    "title": "Digital Services",
+    "subtitle": "Modern tools that make our offices faster and more transparent.",
+    "items": [
+      { "title": "Arada Digaf — IT Support", "badge": "Report. Track. Resolve.", "text": "Staff report computer, network, printer and software problems from their phones; IT technicians are assigned and every ticket is tracked to resolution.", "link": "https://arada-dgaf.vercel.app", "cta": "Open Admin Portal" },
+      { "title": "Online Service Guide", "badge": "Coming soon", "text": "Requirements, fees and office locations for every service in one place.", "link": "#services", "cta": "Browse Services" },
+      { "title": "Feedback & Complaints", "badge": "Coming soon", "text": "Share feedback on any office and follow up on your complaint.", "link": "#contact", "cta": "Send Feedback" }
+    ]
+  },
+  "about": {
+    "title": "About Arada",
+    "history": "Arada is one of the oldest parts of Addis Ababa. Its name comes from the Oromo \"Ardaa Gabaa\", meaning a market venue where people from many directions gather. The area was once called \"Birbirsa Gooroo\", today known as Arada Giorgis.",
+    "heritage": "The sub-city is a centre of culture and education, home to St. George's Cathedral, Menelik II Square, Hager Fikir Theatre, Taitu Hotel and the busy streets of Piassa around De Gaulle Square.",
+    "location": "Arada lies in the north-central part of the city and borders Gullele, Yeka, Kirkos, Lideta and Addis Ketema sub-cities.",
+    "vision": "[CONFIRM WITH ADMINISTRATION] To see Arada as a clean, safe, prosperous and heritage-proud sub-city where every resident is served with dignity.",
+    "mission": "[CONFIRM WITH ADMINISTRATION] To deliver efficient, transparent and accessible public services through participation, good governance and modern technology.",
+    "values": ["Service with integrity", "Transparency", "Accountability", "Community participation", "Innovation"]
+  },
+  "landmarks": {
+    "title": "Heritage of Arada",
+    "items": [
+      { "name": "St. George's Cathedral", "text": "Octagonal cathedral built to commemorate the victory of Adwa (1896)." },
+      { "name": "Piassa & De Gaulle Square", "text": "The historic commercial heart of the city." },
+      { "name": "Hager Fikir Theatre", "text": "One of the oldest theatres in Ethiopia." },
+      { "name": "Taitu Hotel", "text": "Historic hotel named after Empress Taitu." },
+      { "name": "Menelik II Square", "text": "Home of the equestrian statue of Emperor Menelik II." },
+      { "name": "Arat Kilo", "text": "Victory monument and a centre of learning." }
+    ]
+  },
+  "woredas": { "title": "Woreda Offices", "subtitle": "[CONFIRM COUNT AND ADDRESSES] Visit your nearest woreda office for local services.", "items": ["Woreda 01","Woreda 02","Woreda 03","Woreda 04","Woreda 05","Woreda 06","Woreda 07","Woreda 08","Woreda 09","Woreda 10"] },
+  "news": {
+    "title": "News & Announcements",
+    "subtitle": "Latest updates from the administration.",
+    "sample": true,
+    "items": [
+      { "slug": "digital-it-support-launch", "date": "2026-11-20", "title": "Arada Digaf IT support system goes live", "excerpt": "Staff across offices can now report IT problems from their phones and track each ticket." },
+      { "slug": "piassa-beautification", "date": "2026-10-15", "title": "Piassa corridor beautification update", "excerpt": "Green spaces and walkways are being upgraded around the historic centre." },
+      { "slug": "service-week", "date": "2026-09-30", "title": "Public service week at woreda offices", "excerpt": "Extended hours for residency ID and civil registration services." }
+    ]
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "items": [
+      { "q": "What are the office working hours?", "a": "[CONFIRM] Monday to Friday, 8:30 AM – 5:30 PM (local time 2:30 – 11:30)." },
+      { "q": "Where do I renew my residency ID?", "a": "At the civil registration desk of your woreda office. Bring your old ID and supporting documents." },
+      { "q": "How do I get a trade licence?", "a": "Visit the Trade Office of the sub-city with your ID, tax number and premises details." },
+      { "q": "How do staff report IT problems?", "a": "Through the Arada Digaf mobile app; IT staff manage tickets on the admin portal." },
+      { "q": "How can I give feedback about a service?", "a": "Use the contact form on this site or visit the complaint handling office." }
+    ]
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "We are here to help.",
+    "address": "Arada Sub-City Administration, Addis Ababa, Ethiopia",
+    "phone": "[ADD OFFICIAL PHONE]",
+    "email": "[ADD OFFICIAL EMAIL]",
+    "hours": "[CONFIRM] Mon – Fri, 8:30 AM – 5:30 PM",
+    "form": { "name": "Full name", "email": "Email or phone", "subject": "Subject", "message": "Message", "send": "Send message", "sent": "Message sent. We will get back to you." }
+  },
+  "footer": {
+    "about": "Arada Sub-City Administration — serving the historic heart of Addis Ababa.",
+    "quick": "Quick links",
+    "services": "Services",
+    "rights": "All rights reserved.",
+    "credit": "Developed by AAU Information Systems interns",
+    "updatesTitle": "Public Notices & Guide",
+    "updatesText": "Check the latest announcements or browse required documents before visiting an office.",
+    "updatesBtn": "View Service Guide"
+  },
+  "aria": {
+    "brand": "Arada Sub-City Administration home",
+    "nav": "Main navigation",
+    "menuToggle": "Toggle navigation",
+    "changeLanguage": "Change language",
+    "themeToggleDark": "Switch to dark theme",
+    "themeToggleLight": "Switch to light theme",
+    "mapTitle": "Map of Arada Sub-City around Piassa, Addis Ababa",
+    "skipToContent": "Skip to main content"
+  },
+  "pages": {
+    "homeTitle": "Arada Sub-City Administration | Addis Ababa",
+    "servicesTitle": "Public Services | Arada Sub-City Administration",
+    "servicesDesc": "Explore all eight public service areas in Arada Sub-City Administration, required documents, offices, and hours.",
+    "aboutTitle": "About Arada | Arada Sub-City Administration",
+    "aboutDesc": "Discover the history, cultural heritage, neighbouring sub-cities, vision, mission, values and woreda offices of Arada Sub-City.",
+    "newsTitle": "News & Heritage | Arada Sub-City Administration",
+    "newsDesc": "Official announcements, service updates, and heritage stories from Arada Sub-City Administration, Addis Ababa.",
+    "contactTitle": "Contact Us | Arada Sub-City Administration",
+    "contactDesc": "Contact Arada Sub-City Administration in Piassa, Addis Ababa — office address, hours, map and feedback form."
+  },
+  "home": {
+    "statsTitle": "Arada at a Glance",
+    "statsSubtitle": "From the founding of Addis Ababa to modern digital public service.",
+    "serviceHallAlt": "Bright modern public service hall in Arada Sub-City with residents at service counters",
+    "heritageSectionTitle": "Where Heritage Meets <span class=\"text-gold-600 dark:text-gold-400\">Modern Service</span>",
+    "heritageTab1Title": "Historic Piassa & Landmarks",
+    "heritageTab1Text": "Preserving iconic civic spaces from St. George's Cathedral and Menelik II Square to De Gaulle Square while improving walkable corridors.",
+    "heritageTab1Alt": "Aerial view of historic central Addis Ababa and octagonal church",
+    "heritageTab2Title": "Arada Digaf Digital Support",
+    "heritageTab2Text": "Internal IT ticket management keeps office networks, printers and service counters running without delay.",
+    "heritageTab2Alt": "Laptop and phone showing Arada Digaf IT support ticket dashboard",
+    "heritageTab3Title": "Corridor & Neighbourhood Renewal",
+    "heritageTab3Text": "Upgrading sidewalks, greenery and public spaces across woredas for safer daily movement.",
+    "heritageTab3Alt": "Renovated urban corridor in Addis Ababa with walkways, trees and street lights",
+    "landmarksSubtitle": "Six defining landmarks of cultural life, education and commerce in Arada.",
+    "newsViewAll": "All news & updates",
+    "readMore": "Read more",
+    "faqSubtitle": "Answers to common questions about offices, hours, permits and digital tools.",
+    "ctaTitle": "Need Assistance From an Office?",
+    "ctaSubtitle": "Send an inquiry or check our Piassa location and office hours before your visit.",
+    "ctaButton": "Contact the Administration",
+    "viewAllServices": "View all services & requirements"
+  },
+  "servicesPage": {
+    "title": "Public Services",
+    "subtitle": "Browse our eight core public service areas. Select any service to see what documents to bring, which office handles it, and office hours.",
+    "whatToBring": "What to bring",
+    "officeLabel": "Handling Office",
+    "hoursLabel": "Service Hours",
+    "backLink": "Back to all services",
+    "guideLink": "Read Service Guide",
+    "contactCta": "Ask a Question",
+    "disclaimer": "Checklist items are general guidance; confirm specific case requirements at your woreda or sub-city desk.",
+    "cardOpenLabel": "View details"
+  },
+  "aboutPage": {
+    "historyTitle": "History & Origins",
+    "heritageTitle": "Culture & Education",
+    "locationTitle": "Location & Borders",
+    "visionTitle": "Vision",
+    "missionTitle": "Mission",
+    "valuesTitle": "Core Values",
+    "heritageBandAlt": "Historic streets and cultural heritage of Arada Sub-City"
+  },
+  "newsPage": {
+    "sampleNotice": "Sample announcements for presentation preview.",
+    "relatedTitle": "More Announcements",
+    "readTimeUnit": "min read",
+    "backToNews": "Back to News",
+    "heritageTitle": "Heritage Stories of Arada",
+    "heritageSubtitle": "Explore the historic landmarks that shaped Ethiopia's capital.",
+    "readStory": "Read story",
+    "tocLabel": "In this story",
+    "publishedLabel": "Published"
+  },
+  "contactPage": {
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "hoursLabel": "Office Hours",
+    "mapHeading": "Find Us in Piassa",
+    "mapCaption": "Centred on Piassa / Arada Sub-City (9.035° N, 38.752° E).",
+    "formTitle": "Send a Message or Feedback",
+    "formSubtitle": "Complete the form below to send an inquiry to our public service desk.",
+    "validationError": "Please fill in all required fields before sending.",
+    "demoNote": "Frontend preview: submitting displays confirmation locally without sending over a network."
+  },
+  "notFound": {
+    "pageTitle": "Page Not Found | Arada Sub-City Administration",
+    "heading": "404",
+    "subTitle": "This page could not be found.",
+    "content": "The page you requested may have moved or is not available. Return to the Arada Sub-City home page or browse our public services.",
+    "backBtn": "Go Back",
+    "homeBtn": "Return Home"
+  }
+}

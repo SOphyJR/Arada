@@ -1,45 +1,41 @@
 ---
-// Importing necessary components
 import Meta from '@components/Meta.astro';
 import Navbar from '@components/sections/navbar&footer/Navbar.astro';
 import FooterSection from '@components/sections/navbar&footer/FooterSection.astro';
-import { SITE } from '@data/constants';
+import { getLocalizedSite } from '@data/constants';
+import { getLangFromUrl, t } from '@utils/i18n';
 import '@styles/global.css';
 
-// Setting expected props
-const {
-  title = SITE.title,
-  meta,
-  structuredData,
-  lang = 'en',
-  customDescription = null,
-  customOgTitle = null,
-} = Astro.props;
-
-// Interface to type-check the properties
 interface Props {
   title?: string;
   meta?: string;
   structuredData?: object;
-  lang?: string;
+  lang?: 'en' | 'am';
   customDescription?: string | null;
   customOgTitle?: string | null;
 }
+
+const detectedLang = getLangFromUrl(Astro.url);
+const {
+  lang = detectedLang,
+  title = getLocalizedSite(lang).title,
+  meta,
+  structuredData,
+  customDescription = null,
+  customOgTitle = null,
+} = Astro.props;
 ---
 
 <html lang={lang} class="scrollbar-hide lenis lenis-smooth scroll-pt-16">
   <head>
-    {/* Adding metadata to the HTML document */}
     <Meta
       meta={meta}
       structuredData={structuredData}
       customDescription={customDescription}
       customOgTitle={customOgTitle}
     />
-    {/* Define the title of the page */}
     <title>{title}</title>
     <script is:inline>
-      // Script to handle dark mode. It will check if the theme is stored in localStorage or if dark theme is preferred by system settings
       if (
         localStorage.getItem('hs_theme') === 'dark' ||
         (!('hs_theme' in localStorage) &&
@@ -55,19 +51,19 @@ interface Props {
     </script>
   </head>
   <body
-    class="flex min-h-screen flex-col bg-neutral-200 selection:bg-yellow-400 selection:text-neutral-700 dark:bg-neutral-800"
+    class="flex min-h-screen flex-col bg-neutral-200 selection:bg-gold-400 selection:text-neutral-900 dark:bg-neutral-800 dark:selection:bg-gold-400 dark:selection:text-neutral-900"
   >
-    {
-      /*
-    Setting up the main structure of the page.
-    The Navbar is placed at the top, with a slot for the main content and FooterSection at the bottom.
-    */
-    }
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-teal-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+    >
+      {t(lang, 'aria.skipToContent')}
+    </a>
     <div
       class="mx-auto w-full max-w-(--breakpoint-2xl) grow px-4 sm:px-6 lg:px-8"
     >
       <Navbar />
-      <main>
+      <main id="main-content">
         <slot />
       </main>
     </div>
@@ -83,7 +79,6 @@ interface Props {
       else init();
     </script>
     <style>
-      /* CSS rules for the page scrollbar */
       .scrollbar-hide::-webkit-scrollbar {
         display: none;
       }

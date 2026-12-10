@@ -2,83 +2,68 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
-
 import mdx from '@astrojs/mdx';
 
 export default defineConfig({
-  site: '#!',
-  image: {
-    domains: ['images.unsplash.com'],
+  site: 'https://arada.addisababa.gov.et',
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'am'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
   },
-  // i18n: {
-  //   defaultLocale: "en",
-  //   locales: ["en", "fr"],
-  //   fallback: {
-  //     fr: "en",
-  //   },
-  //   routing: {
-  //     prefixDefaultLocale: false,
-  //   },
-  // },
   prefetch: true,
   integrations: [
     sitemap({
       i18n: {
-        defaultLocale: 'en', // All urls that don't contain language prefix will be treated as default locale
+        defaultLocale: 'en',
         locales: {
-          en: 'en', // The `defaultLocale` value must present in `locales` keys
-          fr: 'fr',
+          en: 'en',
+          am: 'am',
         },
       },
     }),
     starlight({
-      title: 'ScrewFast Docs',
+      title: 'Arada Service Guide',
       locales: {
         root: {
           label: 'English',
           lang: 'en',
         },
-        de: { label: 'Deutsch', lang: 'de' },
-        es: { label: 'Español', lang: 'es' },
-        fa: { label: 'Persian', lang: 'fa', dir: 'rtl' },
-        fr: { label: 'Français', lang: 'fr' },
-        ja: { label: '日本語', lang: 'ja' },
-        'zh-cn': { label: '简体中文', lang: 'zh-CN' },
+        am: {
+          label: 'አማርኛ',
+          lang: 'am',
+        },
       },
       sidebar: [
         {
-          label: 'Quick Start Guides',
+          label: 'Service Guide',
           translations: {
-            de: 'Schnellstartanleitungen',
-            es: 'Guías de Inicio Rápido',
-            fa: 'راهنمای شروع سریع',
-            fr: 'Guides de Démarrage Rapide',
-            ja: 'クイックスタートガイド',
-            'zh-cn': '快速入门指南',
+            am: 'የአገልግሎት መመሪያ',
           },
-          items: [{ autogenerate: { directory: 'guides' } }],
-        },
-        {
-          label: 'Tools & Equipment',
           items: [
-            { label: 'Tool Guides', link: 'tools/tool-guides/' },
-            { label: 'Equipment Care', link: 'tools/equipment-care/' },
+            {
+              label: 'Getting Started',
+              translations: { am: 'መግቢያ እና አጠቃላይ መመሪያ' },
+              slug: 'guides/getting-started',
+            },
+            {
+              label: 'Residency ID & Civil Registration',
+              translations: { am: 'የነዋሪነት መታወቂያ እና የሲቪል ምዝገባ' },
+              slug: 'guides/residency-id',
+            },
+            {
+              label: 'Trade & Business Licence',
+              translations: { am: 'የንግድ ፈቃድ እና ምዝገባ' },
+              slug: 'guides/trade-licence',
+            },
+            {
+              label: 'Land & Building Permit',
+              translations: { am: 'የመሬት እና የግንባታ ፈቃድ' },
+              slug: 'guides/building-permit',
+            },
           ],
-        },
-        {
-          label: 'Construction Services',
-          items: [{ autogenerate: { directory: 'construction' } }],
-        },
-        {
-          label: 'Advanced Topics',
-          items: [{ autogenerate: { directory: 'advanced' } }],
-        },
-      ],
-      social: [
-        {
-          icon: 'github',
-          label: 'GitHub',
-          href: '#!',
         },
       ],
       disable404Route: true,
@@ -96,14 +81,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             property: 'og:image',
-            content: 'https://screwfast.uk' + '/social.webp',
-          },
-        },
-        {
-          tag: 'meta',
-          attrs: {
-            property: 'twitter:image',
-            content: 'https://screwfast.uk' + '/social.webp',
+            content: 'https://arada.addisababa.gov.et/social.png',
           },
         },
       ],

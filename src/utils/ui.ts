@@ -1,4 +1,6 @@
 export const languages = {
   en: 'English',
-  fr: 'Français',
-};
+  am: 'አማርኛ',
+} as const;
+
+export type SupportedLang = keyof typeof languages;
