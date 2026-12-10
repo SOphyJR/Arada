@@ -1,40 +1,21 @@
-# ScrewFast - Versatile Landing, Blog & Docs Template
-#### Preview
+# Arada Sub-City Administration Website (የአራዳ ክፍለ ከተማ አስተዳደር)
 
- - [Demo](https://themewagon.github.io/screwfast/)
+Official bilingual (English & Amharic) frontend information portal for **Arada Sub-City Administration**, Addis Ababa, Ethiopia — covering public services, required documents, administration history & heritage, woreda offices, news & announcements, and digital services.
 
-#### Download
- - [Download from ThemeWagon](https://themewagon.com/themes/screwfast/)
+## Stack
 
-## Getting Started
+- **Astro 6** with bilingual `en` (`/`) and `am` (`/am/`) routing
+- **Tailwind CSS v4** with Arada brand colors (Teal `#0E5E66`, Gold `#E2A93B`) and self-hosted `@fontsource-variable/noto-sans-ethiopic` & `@fontsource-variable/noto-serif-ethiopic`
+- **Preline UI** for interactive dropdowns, tabs, and accordions
+- **Starlight** for the bilingual Service Guide (`/welcome-to-docs/` and `/am/welcome-to-docs/`)
 
-1. Clone Repository
-```
-git clone #!.git
-```
-2. Install Dependencies
-```
-npm i
-```
-3. Run the development server:
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run preview
 ```
 
-## Author 
-```
-Design and code is completely written by Emil Gulamov and development team. 
-```
-
-## License
-
- - Design and Code is Copyright &copy; <a href="https://github.com/mearashadowfax" target="_blank">Emil Gulamov</a>
- - Licensed cover under [MIT]
- - Distributed by <a href="https://themewagon.com" target="_blank">ThemeWagon</a>
+Developed by AAU Information Systems interns.

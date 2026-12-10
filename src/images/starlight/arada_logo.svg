@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" role="img" aria-label="Arada Sub-City Administration">
+  <g>
+    <rect x="2" y="4" width="56" height="56" rx="14" fill="#0E5E66"/>
+    <path d="M14 50 L30 14 L46 50" fill="none" stroke="#F3F1EA" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M21 38 Q30 28 39 38" fill="none" stroke="#E2A93B" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="30" cy="14" r="3.5" fill="#E2A93B"/>
+  </g>
+  <text x="70" y="30" font-family="Inter, 'Noto Sans Ethiopic', sans-serif" font-size="22" font-weight="700" fill="#1F2A2E">Arada</text>
+  <text x="70" y="52" font-family="'Noto Sans Ethiopic', sans-serif" font-size="16" font-weight="600" fill="#0E5E66">አራዳ ክፍለ ከተማ</text>
+</svg>

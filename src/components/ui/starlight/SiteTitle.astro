@@ -1,50 +1,57 @@
 ---
-import mainLogo from '@images/starlight/screwfast_logo_dark.svg?raw';
-import docsLogo from '@images/starlight/docs_logo.svg?raw';
+import lightLogo from '@images/starlight/arada_logo.svg?raw';
+import darkLogo from '@images/starlight/arada_logo_dark.svg?raw';
 import type { Props } from '@astrojs/starlight/props';
 
-const main = '/';
-const locale = Astro.props.locale ? Astro.props.locale + '/' : '';
-const docs = '/' + locale + 'welcome-to-docs/';
+const locale = Astro.props.locale === 'am' ? 'am' : 'en';
+const home = locale === 'am' ? '/am/' : '/';
+const guideHome = locale === 'am' ? '/am/welcome-to-docs/' : '/welcome-to-docs/';
+const guideLabel = locale === 'am' ? 'የአገልግሎት መመሪያ' : 'Service Guide';
 ---
 
-<span class="site-title flex">
-  <a class="main-logo" href={main} set:html={mainLogo} aria-label="ScrewFast" />
+<span class="site-title flex items-center gap-3">
   <a
-    class="docs-logo"
-    href={docs}
-    set:html={docsLogo}
-    aria-label="ScrewFast Docs"
-  />
+    class="main-logo"
+    href={home}
+    aria-label={locale === 'am' ? 'የአራዳ ክፍለ ከተማ አስተዳደር' : 'Arada Sub-City Administration'}
+  >
+    <span class="logo-light" set:html={lightLogo} />
+    <span class="logo-dark" set:html={darkLogo} />
+  </a>
+  <a class="guide-badge" href={guideHome}>
+    {guideLabel}
+  </a>
 </span>
 
 <style>
-  .site-title {
-    gap: 1rem;
-    margin-right: 1rem;
-  }
-  .site-title a {
-    display: flex;
-  }
-
-  .flex {
-    display: flex;
-    align-items: center;
-  }
-  .site-title a:focus-visible {
-    outline: 0;
-  }
-  .site-title a:focus-visible > :global(*) {
-    transform: translateY(calc(0.1rem * -1));
-    transition: transform 250ms cubic-bezier(0.33, 1, 0.68, 1);
-  }
-
   .site-title :global(svg) {
+    height: 2.25rem;
     width: auto;
-    height: auto;
   }
-  .site-title a:hover :global(svg) {
-    transform: translateY(calc(0.1rem * -1));
-    transition: transform 250ms cubic-bezier(0.33, 1, 0.68, 1);
+
+  :global([data-theme='dark']) .logo-light {
+    display: none;
+  }
+  :global([data-theme='dark']) .logo-dark {
+    display: inline-flex;
+  }
+  :global([data-theme='light']) .logo-dark,
+  :root:not([data-theme='dark']) .logo-dark {
+    display: none;
+  }
+
+  .guide-badge {
+    border-radius: 9999px;
+    border: 1px solid var(--sl-color-accent);
+    color: var(--sl-color-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.65rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  :global([data-theme='dark']) .guide-badge {
+    border-color: #e2a93b;
+    color: #e2a93b;
   }
 </style>

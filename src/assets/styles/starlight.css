@@ -34,9 +34,9 @@ html:lang(am) * {
 :root {
   --border: hsla(var(--border-neutral), 0.4);
   --backdrop-color: #272727cc;
-  --sl-color-accent: #ff801f;
-  --sl-color-accent-high: #ffa057;
-  --sl-color-accent-low: #562800;
+  --sl-color-accent: #0e5e66;
+  --sl-color-accent-high: #7fd0d3;
+  --sl-color-accent-low: #093c42;
   --sl-color-black: #181818;
   --sl-color-gray-1: #eee;
   --sl-color-gray-2: #c2c2c2;
@@ -45,17 +45,17 @@ html:lang(am) * {
   --sl-color-gray-5: #383838;
   --sl-color-gray-6: #272727;
   --sl-color-white: #fff;
-  --list-marker-color: #fb923c;
+  --list-marker-color: #e2a93b;
   --border-neutral: 0, 0%, 25.1%;
 }
 
 /* Light mode colors. */
 :root[data-theme='light'] {
-  --border: hsla(var(--border-yellow), 0.4);
+  --border: hsla(var(--border-gold), 0.45);
   --backdrop-color: #f6f6f699;
-  --sl-color-accent: #b73d00;
-  --sl-color-accent-high: #562800;
-  --sl-color-accent-low: #ffa057;
+  --sl-color-accent: #0e5e66;
+  --sl-color-accent-high: #0b4a50;
+  --sl-color-accent-low: #b7e5e6;
   --sl-color-black: #fff;
   --sl-color-gray-1: #272727;
   --sl-color-gray-2: #383838;
@@ -65,8 +65,8 @@ html:lang(am) * {
   --sl-color-gray-6: #eee;
   --sl-color-gray-7: #f6f6f6;
   --sl-color-white: #181818;
-  --list-marker-color: #fb923c;
-  --border-yellow: 54.9, 96.7%, 88%;
+  --list-marker-color: #0e5e66;
+  --border-gold: 40, 74%, 56%;
 }
 
 header {
@@ -140,17 +140,17 @@ article.card {
 }
 
 .starlight-aside--tip {
-  background: linear-gradient(45deg, #ff512f, #f09819);
+  background: linear-gradient(135deg, #e2a93b, #c2871e);
   border: none;
   border-radius: 0.5rem;
-  color: #66350c;
+  color: #1f2a2e;
 }
 
 .starlight-aside--note {
-  background: linear-gradient(45deg, #00b4db, #2193b0);
+  background: linear-gradient(135deg, #0e5e66, #0b4a50);
   border: none;
   border-radius: 0.5rem;
-  color: #004558;
+  color: #f3f1ea;
 }
 
 .starlight-aside__icon {
@@ -158,11 +158,11 @@ article.card {
 }
 
 .starlight-aside--tip .starlight-aside__title {
-  color: #ffe0c2;
+  color: #1f2a2e;
 }
 
 .starlight-aside--note .starlight-aside__title {
-  color: #bbf3fef7;
+  color: #faeed0;
 }
 
 .sl-markdown-content ul:not(:where(.not-content *)) {
