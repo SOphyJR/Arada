@@ -1,48 +1,44 @@
 ---
-title: ScrewFast Docs
-head:
-  - tag: title
-    content: ScrewFast Docs
-description: Explore ScrewFast's comprehensive documentation for an in-depth look at our premium tools and construction services. 
+title: Arada Service Guide
+description: Practical requirements, office desks, and preparation checklists for public services in Arada Sub-City Administration.
 template: splash
-editUrl: false
-lastUpdated: false
-next: false
 hero:
-  title: Documentation Hub
-  tagline: Your central hub for streamlined tool guidance, detailed service docs, and project support.
+  tagline: Find out which office to visit, what documents to bring, and office hours before arriving at Arada Sub-City or your woreda office.
   image:
-      alt: A ScrewFast's Logo
-      dark: ../../images/starlight/screwfast_hero.svg
-      light: ../../images/starlight/screwfast_hero_dark.svg
+    file: ../../images/icon.svg
   actions:
-    - text: Get started
+    - text: Getting Started
+      link: /guides/getting-started/
       icon: right-arrow
       variant: primary
-      link: /guides/getting-started/
-    - text: View on GitHub
-      icon: external
+    - text: Browse All Services
+      link: /services/
       variant: minimal
-      link: https://github.com/themewagon/screwfast
 ---
-import "@styles/starlight_main.css";
-import { Card, CardGrid } from '@astrojs/starlight/components';
 
-<CardGrid stagger>
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-  <Card title="Quick Start Guides" icon="document">
-    Get up and running swiftly with our straightforward and concise guides, tailored for new users and seasoned experts alike.
-  </Card>
+## Core Service Guides
 
-  <Card title="Tools & Equipment" icon="seti:eslint">
-    Discover the complete lineup of ScrewFast's superior quality tools and equipment. Each subsection offers detailed specifications, usage instructions, and maintenance tips.
-  </Card>
-
-   <Card title="Construction Services" icon="seti:puppet">
-    Discover the complete lineup of ScrewFast's superior quality tools and equipment. Each subsection offers detailed specifications, usage instructions, and maintenance tips.
-  </Card>
-
-   <Card title="Advanced Topics" icon="seti:terraform">
-    Discover the complete lineup of ScrewFast's superior quality tools and equipment. Each subsection offers detailed specifications, usage instructions, and maintenance tips.
-  </Card>
+<CardGrid>
+  <LinkCard
+    title="Getting Started"
+    description="Office hours, woreda vs. sub-city desks, and general preparation tips."
+    href="/guides/getting-started/"
+  />
+  <LinkCard
+    title="Residency ID & Civil Registration"
+    description="Birth, marriage, death registration, and residency ID issuance or renewal."
+    href="/guides/residency-id/"
+  />
+  <LinkCard
+    title="Trade & Business Licence"
+    description="New trade licences, annual renewals, and premises verification."
+    href="/guides/trade-licence/"
+  />
+  <LinkCard
+    title="Land & Building Permit"
+    description="Construction permits, land administration, and title-related requests."
+    href="/guides/building-permit/"
+  />
 </CardGrid>

@@ -1,22 +1,19 @@
 ---
-// Import necessary components
 import { Image } from 'astro:assets';
-
-import type { CollectionEntry } from 'astro:content';
-
-const { blogEntry } = Astro.props;
+import aradaMark from '@images/icon.svg';
 
 interface Props {
-  blogEntry: CollectionEntry<'blog'>;
+  alt?: string;
 }
+
+const { alt = 'Arada Sub-City Administration' } = Astro.props;
 ---
 
 <div class="shrink-0">
   <Image
-    class="size-[46px] rounded-full border-2 border-neutral-50"
-    src={blogEntry.data.authorImage}
-    alt={blogEntry.data.authorImageAlt}
-    draggable={'false'}
-    format={'avif'}
+    class="size-[44px] rounded-xl border-2 border-neutral-50 bg-teal-700 p-0.5 shadow-xs"
+    src={aradaMark}
+    alt={alt}
+    draggable="false"
   />
 </div>

@@ -1,0 +1,140 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import MainSection from '@components/ui/blocks/MainSection.astro';
+import LeftSection from '@components/ui/blocks/LeftSection.astro';
+import RightSection from '@components/ui/blocks/RightSection.astro';
+import FeaturesStats from '@components/sections/features/FeaturesStats.astro';
+
+import aerialView from '@images/aerial-view.avif';
+import insight1 from '@images/insights/insight-1.avif';
+import insight2 from '@images/insights/insight-2.avif';
+import progressBuilding from '@images/progress-building.avif';
+import constructionImage from '@images/construction-image.avif';
+
+import {
+  getLocaleData,
+  getLocalizedPath,
+  sanitizePublicText,
+  t,
+  type Lang,
+} from '@utils/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const data = getLocaleData(lang);
+---
+
+<MainLayout
+  lang={lang}
+  title={t(lang, 'pages.aboutTitle')}
+  customDescription={t(lang, 'pages.aboutDesc')}
+  customOgTitle={t(lang, 'pages.aboutTitle')}
+>
+  <MainSection
+    title={data.about.title}
+    subTitle={data.about.history}
+    btnExists={true}
+    btnTitle={data.hero.ctaPrimary}
+    btnURL={getLocalizedPath('/services', lang)}
+  />
+
+  <RightSection
+    title={t(lang, 'aboutPage.heritageTitle')}
+    subTitle={data.about.heritage}
+    single={false}
+    imgOne={insight1}
+    imgOneAlt={data.landmarks.items[0].name}
+    imgTwo={insight2}
+    imgTwoAlt={data.landmarks.items[2].name}
+  />
+
+  <LeftSection
+    title={t(lang, 'aboutPage.locationTitle')}
+    subTitle={data.about.location}
+    img={aerialView}
+    imgAlt={t(lang, 'home.heritageTab1Alt')}
+    btnExists={true}
+    btnTitle={t(lang, 'nav.contact')}
+    btnURL={getLocalizedPath('/contact', lang)}
+  />
+
+  <RightSection
+    title={t(lang, 'aboutPage.visionTitle')}
+    subTitle={sanitizePublicText(data.about.vision)}
+    single={true}
+    imgOne={progressBuilding}
+    imgOneAlt={t(lang, 'aboutPage.heritageBandAlt')}
+  />
+
+  <LeftSection
+    title={t(lang, 'aboutPage.missionTitle')}
+    subTitle={sanitizePublicText(data.about.mission)}
+    img={constructionImage}
+    imgAlt={t(lang, 'home.heritageTab3Alt')}
+  />
+
+  {/* Core Values */}
+  <section
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+  >
+    <h2
+      class="mb-6 text-2xl font-bold text-neutral-900 sm:text-3xl dark:text-neutral-100"
+    >
+      {t(lang, 'aboutPage.valuesTitle')}
+    </h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        data.about.values.map((val, idx) => (
+          <div class="rounded-2xl border border-neutral-300/80 bg-neutral-100/80 p-5 dark:border-neutral-700 dark:bg-neutral-800/70">
+            <span class="text-xs font-extrabold text-teal-700 dark:text-gold-400">
+              0{idx + 1}
+            </span>
+            <p class="mt-2 font-bold text-neutral-900 dark:text-neutral-100">
+              {val}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <FeaturesStats
+    title={t(lang, 'home.statsTitle')}
+    subTitle={t(lang, 'home.statsSubtitle')}
+    mainStatTitle={data.stats[0].value}
+    mainStatSubTitle={data.stats[0].label}
+    stats={data.stats.slice(1).map(s => ({
+      stat: s.value,
+      description: s.label,
+    }))}
+  />
+
+  {/* Woreda Offices Grid */}
+  <section
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+  >
+    <div class="mb-8 max-w-2xl">
+      <h2
+        class="text-2xl font-bold text-neutral-900 sm:text-3xl dark:text-neutral-100"
+      >
+        {data.woredas.title}
+      </h2>
+      <p class="mt-2 text-neutral-600 dark:text-neutral-400">
+        {sanitizePublicText(data.woredas.subtitle)}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+      {
+        data.woredas.items.map(woreda => (
+          <div class="rounded-xl border border-neutral-300/80 bg-neutral-100/80 p-4 text-center font-semibold text-neutral-800 dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-200">
+            {woreda}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</MainLayout>

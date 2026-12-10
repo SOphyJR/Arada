@@ -1,0 +1,22 @@
+---
+import HeritageDetailPage from '@components/pages/HeritageDetailPage.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('insights', ({ id }) =>
+    id.startsWith('am/')
+  );
+  return posts.map(post => ({
+    params: { id: post.id.replace(/^am\//, '') },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'insights'>;
+}
+
+const { post } = Astro.props;
+---
+
+<HeritageDetailPage lang="am" post={post} />

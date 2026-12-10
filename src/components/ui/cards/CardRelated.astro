@@ -1,41 +1,39 @@
 ---
-// Import necessary modules and utilities
 import { Image } from 'astro:assets';
 import { formatDate } from '@utils/utils';
 import type { CollectionEntry } from 'astro:content';
 
-const { blogEntry, recentBlogLocale = '' } = Astro.props;
+const { blogEntry, recentBlogLocale = 'en' } = Astro.props;
 
 interface Props {
   blogEntry: CollectionEntry<'blog'>;
-  recentBlogLocale?: string;
+  recentBlogLocale?: 'en' | 'am';
 }
+
+const slug = blogEntry.id.replace(/^(en|am)\//, '');
+const href = recentBlogLocale === 'am' ? `/am/news/${slug}/` : `/news/${slug}/`;
 ---
 
 <a
-  class="group block rounded-xl ring-zinc-500 outline-hidden transition duration-300 focus-visible:ring-3 dark:ring-zinc-200 dark:focus:outline-hidden"
-  href={recentBlogLocale && recentBlogLocale !== 'en'
-    ? `/${recentBlogLocale}/blog/${blogEntry.id.replace(/^fr\//, '')}/`
-    : `/blog/${blogEntry.id.replace(/^en\//, '')}/`}
+  class="group block rounded-xl ring-teal-700 outline-hidden transition duration-300 focus-visible:ring-3 dark:ring-gold-400 dark:focus:outline-hidden"
+  href={href}
   data-astro-prefetch
 >
   <div>
     <Image
-      class="aspect-video rounded-xl"
+      class="aspect-video w-full rounded-xl object-cover"
       src={blogEntry.data.cardImage}
       alt={blogEntry.data.cardImageAlt}
-      draggable={'false'}
-      format={'avif'}
+      draggable="false"
+      format="avif"
     />
-    {/* The title of the blog post */}
     <h3
-      class="mt-2 text-lg font-medium text-balance text-neutral-800 group-hover:text-orange-400 dark:text-neutral-300 dark:group-hover:text-neutral-50"
+      class="mt-2 text-lg font-medium text-balance text-neutral-800 group-hover:text-teal-700 dark:text-neutral-200 dark:group-hover:text-gold-300"
     >
       {blogEntry.data.title}
     </h3>
-    {/* The formatted publication date of the blog post */}
-    <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
-      {formatDate(blogEntry.data.pubDate)}
+    <p class="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">
+      {formatDate(blogEntry.data.pubDate, recentBlogLocale)}
     </p>
-  </div></a
->
+  </div>
+</a>

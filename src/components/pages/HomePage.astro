@@ -1,0 +1,431 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import HeroSection from '@components/sections/landing/HeroSection.astro';
+import HeroSectionAlt from '@components/sections/landing/HeroSectionAlt.astro';
+import ClientsSection from '@components/sections/landing/ClientsSection.astro';
+import FeaturesNavs from '@components/sections/features/FeaturesNavs.astro';
+import FAQ from '@components/sections/misc/FAQ.astro';
+import Icon from '@components/ui/icons/Icon.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+
+import heroImage from '@images/hero-image.avif';
+import serviceHallImage from '@images/features-image.avif';
+import aerialView from '@images/aerial-view.avif';
+import dashboardImage from '@images/dashboard-image.avif';
+import constructionImage from '@images/construction-image.avif';
+
+import { getLocaleData, getLocalizedPath, t, type Lang } from '@utils/i18n';
+import { getServices } from '@data/servicesData';
+import { formatDate } from '@utils/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const data = getLocaleData(lang);
+const services = getServices(lang);
+
+const newsEntries = (
+  await getCollection('blog', ({ id }) => id.startsWith(`${lang}/`))
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const heroTitle =
+  lang === 'am'
+    ? data.hero.title
+    : `Serving the <span class="text-teal-700 dark:text-gold-400">Heart</span> of Addis Ababa`;
+---
+
+<MainLayout
+  lang={lang}
+  title={t(lang, 'pages.homeTitle')}
+  customDescription={data.site.description}
+  customOgTitle={t(lang, 'pages.homeTitle')}
+>
+  <HeroSection
+    title={heroTitle}
+    subTitle={data.hero.subtitle}
+    primaryBtn={data.hero.ctaPrimary}
+    primaryBtnURL={getLocalizedPath('/services', lang)}
+    secondaryBtn={data.hero.ctaSecondary}
+    secondaryBtnURL={getLocalizedPath('/contact', lang)}
+    trustLine={data.hero.trust}
+    src={heroImage}
+    alt={data.hero.imageAlt}
+  />
+
+  <ClientsSection
+    title={data.partners.title}
+    subTitle={data.partners.subtitle}
+    items={data.partners.items}
+  />
+
+  {/* Angled Heritage Photo Band & Tabbed Highlights */}
+  <section
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+  >
+    <div class="grid items-center gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <h2
+          class="text-2xl font-bold text-balance text-neutral-900 sm:text-3xl dark:text-neutral-100"
+        >
+          {data.about.title}
+        </h2>
+        <p class="mt-3 text-pretty text-neutral-700 dark:text-neutral-300">
+          {data.about.heritage}
+        </p>
+        <div class="mt-5">
+          <a
+            href={getLocalizedPath('/about', lang)}
+            class="inline-flex items-center gap-x-1.5 font-semibold text-teal-700 hover:underline dark:text-gold-400"
+          >
+            {t(lang, 'home.readMore')}
+            <Icon name="arrowRightStatic" />
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="grid grid-cols-2 gap-4 sm:gap-6">
+          <div class="-rotate-2 overflow-hidden rounded-2xl shadow-lg">
+            <Image
+              src={aerialView}
+              alt={t(lang, 'home.heritageTab1Alt')}
+              class="aspect-4/3 h-full w-full object-cover"
+              draggable="false"
+              format="avif"
+            />
+          </div>
+          <div class="translate-y-4 rotate-2 overflow-hidden rounded-2xl shadow-lg">
+            <Image
+              src={serviceHallImage}
+              alt={t(lang, 'home.serviceHallAlt')}
+              class="aspect-4/3 h-full w-full object-cover"
+              draggable="false"
+              format="avif"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Stats Row */}
+  <section
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-12 2xl:max-w-full"
+  >
+    <div
+      class="rounded-2xl border border-neutral-300/80 bg-neutral-100/80 p-6 sm:p-10 dark:border-neutral-700 dark:bg-neutral-800/70"
+    >
+      <div class="mb-8 text-center">
+        <h2
+          class="text-2xl font-bold text-neutral-900 sm:text-3xl dark:text-neutral-100"
+        >
+          {t(lang, 'home.statsTitle')}
+        </h2>
+        <p class="mt-2 text-neutral-600 dark:text-neutral-400">
+          {t(lang, 'home.statsSubtitle')}
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-6 lg:grid-cols-4">
+        {
+          data.stats.map(stat => (
+            <div class="rounded-xl bg-neutral-50 p-5 text-center shadow-2xs dark:bg-neutral-900/60">
+              <p class="text-3xl font-extrabold text-teal-700 sm:text-4xl dark:text-gold-400">
+                {stat.value}
+              </p>
+              <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
+                {stat.label}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 8 Public Services Grid */}
+  <section
+    id="services"
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+  >
+    <div class="mx-auto mb-10 max-w-2xl text-center">
+      <h2
+        class="text-2xl font-bold text-balance text-neutral-900 sm:text-3xl lg:text-4xl dark:text-neutral-100"
+      >
+        {data.services.title}
+      </h2>
+      <p class="mt-2 text-pretty text-neutral-600 dark:text-neutral-400">
+        {data.services.subtitle}
+      </p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        services.map(service => (
+          <a
+            href={getLocalizedPath(`/services/${service.slug}`, lang)}
+            class="group flex flex-col justify-between rounded-2xl border border-neutral-300/80 bg-neutral-100/80 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-teal-700/60 hover:bg-neutral-50 hover:shadow-md focus-visible:ring-3 focus-visible:ring-teal-700 dark:border-neutral-700 dark:bg-neutral-800/70 dark:hover:border-gold-400/60 dark:hover:bg-neutral-800 dark:focus-visible:ring-gold-400"
+          >
+            <div>
+              <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-700/10 dark:bg-gold-400/10">
+                <Icon name={service.icon} />
+              </div>
+              <h3 class="text-lg font-bold text-neutral-900 group-hover:text-teal-700 dark:text-neutral-100 dark:group-hover:text-gold-300">
+                {service.title}
+              </h3>
+              <p class="mt-2 text-sm text-pretty text-neutral-600 dark:text-neutral-400">
+                {service.text}
+              </p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-teal-700 dark:text-gold-400">
+              {t(lang, 'servicesPage.cardOpenLabel')}
+              <Icon name="arrowRightStatic" />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-8 text-center">
+      <a
+        href={getLocalizedPath('/services', lang)}
+        class="inline-flex items-center gap-x-1.5 text-sm font-bold text-teal-700 hover:underline dark:text-gold-400"
+      >
+        {t(lang, 'home.viewAllServices')}
+        <Icon name="arrowRightStatic" />
+      </a>
+    </div>
+  </section>
+
+  {/* Interactive Heritage & Digital Band (ScrewFast FeaturesNavs layout) */}
+  <FeaturesNavs
+    title={t(lang, 'home.heritageSectionTitle')}
+    tabs={[
+      {
+        heading: t(lang, 'home.heritageTab1Title'),
+        content: t(lang, 'home.heritageTab1Text'),
+        svg: 'landmark',
+        src: aerialView,
+        alt: t(lang, 'home.heritageTab1Alt'),
+        first: true,
+      },
+      {
+        heading: t(lang, 'home.heritageTab2Title'),
+        content: t(lang, 'home.heritageTab2Text'),
+        svg: 'dashboard',
+        src: dashboardImage,
+        alt: t(lang, 'home.heritageTab2Alt'),
+        second: true,
+      },
+      {
+        heading: t(lang, 'home.heritageTab3Title'),
+        content: t(lang, 'home.heritageTab3Text'),
+        svg: 'house',
+        src: constructionImage,
+        alt: t(lang, 'home.heritageTab3Alt'),
+      },
+    ]}
+  />
+
+  {/* Digital Services (Featured Arada Digaf Card) */}
+  <section
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+  >
+    <div class="mx-auto mb-10 max-w-2xl text-center">
+      <h2
+        class="text-2xl font-bold text-balance text-neutral-900 sm:text-3xl lg:text-4xl dark:text-neutral-100"
+      >
+        {data.digital.title}
+      </h2>
+      <p class="mt-2 text-pretty text-neutral-600 dark:text-neutral-400">
+        {data.digital.subtitle}
+      </p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-3">
+      {
+        data.digital.items.map((item, idx) => {
+          const isFeatured = idx === 0;
+          const resolvedHref =
+            item.link === '#services'
+              ? getLocalizedPath('/services', lang)
+              : item.link === '#contact'
+                ? getLocalizedPath('/contact', lang)
+                : item.link;
+          const isExternal = resolvedHref.startsWith('http');
+
+          return (
+            <div
+              class={`flex flex-col justify-between rounded-2xl p-6 sm:p-8 ${
+                isFeatured
+                  ? 'bg-teal-700 text-white shadow-xl ring-2 ring-gold-400/70'
+                  : 'border border-neutral-300 bg-neutral-100/80 text-neutral-900 dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-100'
+              }`}
+            >
+              <div>
+                <span
+                  class={`inline-block rounded-full px-3 py-1 text-xs font-bold ${
+                    isFeatured
+                      ? 'bg-gold-400 text-neutral-950'
+                      : 'bg-teal-700/10 text-teal-800 dark:bg-gold-400/15 dark:text-gold-300'
+                  }`}
+                >
+                  {item.badge}
+                </span>
+                <h3
+                  class={`mt-4 text-xl font-bold ${
+                    isFeatured
+                      ? 'text-white'
+                      : 'text-neutral-900 dark:text-neutral-100'
+                  }`}
+                >
+                  {item.title}
+                </h3>
+                <p
+                  class={`mt-3 text-sm leading-relaxed ${
+                    isFeatured
+                      ? 'text-neutral-100'
+                      : 'text-neutral-600 dark:text-neutral-300'
+                  }`}
+                >
+                  {item.text}
+                </p>
+              </div>
+              <div class="mt-6">
+                <a
+                  href={resolvedHref}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  class={`btn-wrap-safe inline-flex items-center gap-x-2 rounded-lg px-4 py-2.5 text-sm font-bold transition ${
+                    isFeatured
+                      ? 'bg-gold-400 text-neutral-950 hover:bg-gold-300'
+                      : 'bg-teal-700 text-white hover:bg-teal-800'
+                  }`}
+                >
+                  <span>{item.cta}</span>
+                  <Icon name={isExternal ? 'openInNew' : 'arrowRightStatic'} />
+                </a>
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  {/* Heritage of Arada (6 Landmarks) */}
+  <section
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+  >
+    <div class="mx-auto mb-10 max-w-2xl text-center">
+      <h2
+        class="text-2xl font-bold text-balance text-neutral-900 sm:text-3xl lg:text-4xl dark:text-neutral-100"
+      >
+        {data.landmarks.title}
+      </h2>
+      <p class="mt-2 text-pretty text-neutral-600 dark:text-neutral-400">
+        {t(lang, 'home.landmarksSubtitle')}
+      </p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        data.landmarks.items.map(landmark => (
+          <div class="rounded-2xl border border-neutral-300/80 bg-neutral-100/70 p-6 dark:border-neutral-700 dark:bg-neutral-800/70">
+            <div class="mb-3 h-1 w-10 rounded-full bg-gold-400" />
+            <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">
+              {landmark.name}
+            </h3>
+            <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+              {landmark.text}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* Latest News (3 Posts) */}
+  <section
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+  >
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2
+          class="text-2xl font-bold text-neutral-900 sm:text-3xl dark:text-neutral-100"
+        >
+          {data.news.title}
+        </h2>
+        <p class="mt-1 text-neutral-600 dark:text-neutral-400">
+          {data.news.subtitle}
+        </p>
+      </div>
+      <a
+        href={getLocalizedPath('/news', lang)}
+        class="inline-flex items-center gap-x-1 text-sm font-bold text-teal-700 hover:underline dark:text-gold-400"
+      >
+        {t(lang, 'home.newsViewAll')}
+        <Icon name="arrowRightStatic" />
+      </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        newsEntries.slice(0, 3).map(entry => {
+          const slug = entry.id.replace(/^(en|am)\//, '');
+          const href = getLocalizedPath(`/news/${slug}/`, lang);
+          return (
+            <a
+              href={href}
+              class="group flex flex-col overflow-hidden rounded-2xl border border-neutral-300/80 bg-neutral-100/80 transition hover:shadow-md dark:border-neutral-700 dark:bg-neutral-800/70"
+            >
+              <div class="aspect-video overflow-hidden">
+                <Image
+                  src={entry.data.cardImage}
+                  alt={entry.data.cardImageAlt}
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  draggable="false"
+                  format="avif"
+                />
+              </div>
+              <div class="flex grow flex-col justify-between p-5">
+                <div>
+                  <p class="text-xs font-semibold text-teal-700 dark:text-gold-400">
+                    {formatDate(entry.data.pubDate, lang)}
+                  </p>
+                  <h3 class="mt-2 text-lg font-bold text-neutral-900 group-hover:text-teal-700 dark:text-neutral-100 dark:group-hover:text-gold-300">
+                    {entry.data.title}
+                  </h3>
+                  <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+                    {entry.data.description}
+                  </p>
+                </div>
+                <span class="mt-4 inline-flex items-center gap-x-1 text-sm font-semibold text-teal-700 dark:text-gold-400">
+                  {t(lang, 'home.readMore')}
+                  <Icon name="arrowRightStatic" />
+                </span>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  {/* FAQ Accordion */}
+  <FAQ
+    title={data.faq.title}
+    subTitle={t(lang, 'home.faqSubtitle')}
+    items={data.faq.items}
+  />
+
+  {/* Bottom Contact CTA Band */}
+  <HeroSectionAlt
+    title={t(lang, 'home.ctaTitle')}
+    subTitle={t(lang, 'home.ctaSubtitle')}
+    btnTitle={t(lang, 'home.ctaButton')}
+    url={getLocalizedPath('/contact', lang)}
+  />
+</MainLayout>

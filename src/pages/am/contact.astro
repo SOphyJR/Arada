@@ -1,0 +1,14 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import ContactSection from '@components/sections/misc/ContactSection.astro';
+import { t } from '@utils/i18n';
+---
+
+<MainLayout
+  lang="am"
+  title={t('am', 'pages.contactTitle')}
+  customDescription={t('am', 'pages.contactDesc')}
+  customOgTitle={t('am', 'pages.contactTitle')}
+>
+  <ContactSection />
+</MainLayout>

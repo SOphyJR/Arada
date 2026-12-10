@@ -1,47 +1,48 @@
 ---
-//Import relevant dependencies
 import ThemeIcon from '@components/ThemeIcon.astro';
 import NavLink from '@components/ui/links/NavLink.astro';
-import Authentication from '../misc/Authentication.astro';
-import enStrings from '@utils/navigation.ts';
-import frStrings from '@utils/fr/navigation.ts';
 import BrandLogo from '@components/BrandLogo.astro';
 import LanguagePicker from '@components/ui/LanguagePicker.astro';
+import { getNavStrings } from '@utils/navigation';
+import { getLangFromUrl, getLocalizedPath, t } from '@utils/i18n';
 
-// Select the correct translation based on the page's lang prop:
-const strings = Astro.currentLocale === 'fr' ? frStrings : enStrings;
-const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : '/';
+const lang = getLangFromUrl(Astro.url);
+const strings = getNavStrings(lang);
+const homeUrl = getLocalizedPath('/', lang);
+const portalLabel = t(lang, 'nav.login');
+const menuToggleLabel = t(lang, 'aria.menuToggle');
+const brandLabel = t(lang, 'aria.brand');
+const navLabel = t(lang, 'aria.nav');
 ---
 
-{/* Main header component */}
 <header
   class="sticky inset-x-0 top-4 z-50 flex w-full flex-wrap text-sm md:flex-nowrap md:justify-start"
 >
-  {/* Navigation container */}
   <nav
-    class="relative mx-2 w-full rounded-[36px] border border-yellow-100/40 bg-yellow-50/60 px-4 py-3 backdrop-blur-md md:flex md:items-center md:justify-between md:px-6 md:py-0 lg:px-8 xl:mx-auto dark:border-neutral-700/40 dark:bg-neutral-800/80 dark:backdrop-blur-md"
-    aria-label="Global"
+    class="relative mx-2 w-full rounded-[36px] border border-gold-200/60 bg-gold-50/75 px-4 py-2.5 backdrop-blur-md md:flex md:items-center md:justify-between md:px-6 md:py-0 lg:px-8 xl:mx-auto dark:border-neutral-700/60 dark:bg-neutral-800/85 dark:backdrop-blur-md"
+    aria-label={navLabel}
   >
-    <div class="flex items-center justify-between">
-      {/* Brand logo */}
+    <div class="flex items-center justify-between gap-2">
       <a
-        class="flex-none rounded-lg text-xl font-bold ring-zinc-500 outline-hidden focus-visible:ring-3 dark:ring-zinc-200 dark:focus:outline-hidden"
+        class="flex-none rounded-lg py-1 ring-teal-700 outline-hidden focus-visible:ring-3 dark:ring-gold-400 dark:focus:outline-hidden"
         href={homeUrl}
-        aria-label="Brand"
+        aria-label={brandLabel}
       >
-        <BrandLogo class="h-auto w-24" />
+        <BrandLogo class="h-9 w-auto sm:h-10" />
       </a>
-      {/* Collapse toggle for smaller screens */}
-      <div class="mr-5 ml-auto md:hidden">
+
+      <div class="ms-auto flex items-center gap-1 md:hidden">
+        <LanguagePicker />
+        <ThemeIcon />
         <button
           type="button"
-          class="hs-collapse-toggle flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-neutral-600 transition duration-300 hover:bg-neutral-200 disabled:pointer-events-none disabled:opacity-50 dark:text-neutral-400 dark:hover:bg-neutral-700 dark:focus:outline-hidden"
+          class="hs-collapse-toggle flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-neutral-700 transition duration-300 hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-teal-700 disabled:pointer-events-none disabled:opacity-50 dark:text-neutral-300 dark:hover:bg-neutral-700 dark:focus-visible:ring-gold-400 dark:focus:outline-hidden"
           data-hs-collapse="#navbar-collapse-with-animation"
           aria-controls="navbar-collapse-with-animation"
-          aria-label="Toggle navigation"
+          aria-label={menuToggleLabel}
         >
           <svg
-            class="hs-collapse-open:hidden h-[1.25rem] w-[1.25rem] shrink-0"
+            class="hs-collapse-open:hidden h-5 w-5 shrink-0"
             width="24"
             height="24"
             viewBox="0 0 24 24"
@@ -50,13 +51,14 @@ const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : '/';
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
+            aria-hidden="true"
           >
             <line x1="3" x2="21" y1="6" y2="6"></line>
             <line x1="3" x2="21" y1="12" y2="12"></line>
             <line x1="3" x2="21" y1="18" y2="18"></line>
           </svg>
           <svg
-            class="hs-collapse-open:block hidden h-[1.25rem] w-[1.25rem] shrink-0"
+            class="hs-collapse-open:block hidden h-5 w-5 shrink-0"
             width="24"
             height="24"
             viewBox="0 0 24 24"
@@ -65,50 +67,66 @@ const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : '/';
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
+            aria-hidden="true"
           >
             <path d="M18 6 6 18"></path>
             <path d="m6 6 12 12"></path>
           </svg>
         </button>
       </div>
-      {/* ThemeIcon component specifically for smaller screens */}
-      <span class="inline-block md:hidden">
-        <ThemeIcon />
-      </span>
     </div>
-    {/* Contains navigation links */}
+
     <div
       id="navbar-collapse-with-animation"
-      class="hs-collapse hidden grow basis-full overflow-hidden transition-all duration-300 md:block"
+      class="hs-collapse hidden grow basis-full overflow-hidden transition-all duration-300 md:block md:overflow-visible"
     >
-      {/* Navigation links container */}
       <div
-        class="mt-5 flex flex-col gap-x-0 gap-y-4 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-4 md:gap-y-0 md:ps-7 lg:gap-x-7"
+        class="mt-4 flex flex-col gap-x-0 gap-y-3 pb-3 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-4 md:gap-y-0 md:ps-6 md:pb-0 lg:gap-x-6"
       >
-        {/* Navigation links and Authentication component */}
         {
           strings.navBarLinks.map(link => (
             <NavLink url={link.url} name={link.name} />
           ))
         }
 
-        <Authentication />
-        <LanguagePicker />
-        {/* ThemeIcon component specifically for larger screens */}
-        <span class="hidden md:inline-block">
+        <a
+          href="https://arada-dgaf.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-wrap-safe inline-flex items-center gap-x-1.5 rounded-lg text-base font-medium text-teal-700 ring-teal-700 outline-hidden transition hover:text-teal-800 focus-visible:ring-3 md:my-4 md:border-s md:border-neutral-300 md:ps-5 md:text-sm 2xl:text-base dark:border-neutral-700 dark:text-gold-400 dark:ring-gold-400 dark:hover:text-gold-300"
+        >
+          <svg
+            class="h-4 w-4 shrink-0"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>{portalLabel}</span>
+        </a>
+
+        <span class="hidden md:inline-flex items-center gap-2">
+          <LanguagePicker />
           <ThemeIcon />
         </span>
       </div>
     </div>
   </nav>
 </header>
-{/* Theme Appearance script to manage light/dark modes */}
+
 <script is:inline>
   const HSThemeAppearance = {
     init() {
       const defaultTheme = 'default';
       let theme = localStorage.getItem('hs_theme') || defaultTheme;
-
       if (document.querySelector('html').classList.contains('dark')) return;
       this.setAppearance(theme);
     },
@@ -121,29 +139,21 @@ const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : '/';
     },
     setAppearance(theme, saveInStore = true, dispatchEvent = true) {
       const $resetStylesEl = this._resetStylesOnLoad();
-
       if (saveInStore) {
-        localStorage.setItem('hs_theme', theme);
+        try {
+          localStorage.setItem('hs_theme', theme);
+        } catch {}
       }
-
       if (theme === 'auto') {
         theme = window.matchMedia('(prefers-color-scheme: dark)').matches
           ? 'dark'
           : 'default';
       }
-
-      document.querySelector('html').classList.remove('dark');
-      document.querySelector('html').classList.remove('default');
-      document.querySelector('html').classList.remove('auto');
-
-      document
-        .querySelector('html')
-        .classList.add(this.getOriginalAppearance());
-
+      document.querySelector('html').classList.remove('dark', 'default', 'auto');
+      document.querySelector('html').classList.add(this.getOriginalAppearance());
       setTimeout(() => {
         $resetStylesEl.remove();
       });
-
       if (dispatchEvent) {
         window.dispatchEvent(
           new CustomEvent('on-hs-appearance-change', { detail: theme })
@@ -160,8 +170,11 @@ const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : '/';
       return theme;
     },
     getOriginalAppearance() {
-      const defaultTheme = 'default';
-      return localStorage.getItem('hs_theme') || defaultTheme;
+      try {
+        return localStorage.getItem('hs_theme') || 'default';
+      } catch {
+        return 'default';
+      }
     },
   };
   HSThemeAppearance.init();
@@ -178,32 +191,13 @@ const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : '/';
     const $clickableThemes = document.querySelectorAll(
       '[data-hs-theme-click-value]'
     );
-    const $switchableThemes = document.querySelectorAll(
-      '[data-hs-theme-switch]'
-    );
-
     $clickableThemes.forEach($item => {
       $item.addEventListener('click', () =>
         HSThemeAppearance.setAppearance(
           $item.getAttribute('data-hs-theme-click-value'),
-          true,
-          $item
+          true
         )
       );
-    });
-
-    $switchableThemes.forEach($item => {
-      $item.addEventListener('change', e => {
-        HSThemeAppearance.setAppearance(e.target.checked ? 'dark' : 'default');
-      });
-
-      $item.checked = HSThemeAppearance.getAppearance() === 'dark';
-    });
-
-    window.addEventListener('on-hs-appearance-change', e => {
-      $switchableThemes.forEach($item => {
-        $item.checked = e.detail === 'dark';
-      });
     });
   });
 </script>

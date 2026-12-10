@@ -1,0 +1,44 @@
+---
+title: የአራዳ የአገልግሎት መመሪያ
+description: በአራዳ ክፍለ ከተማ አስተዳደር ለሚሰጡ የሕዝብ አገልግሎቶች የሚያስፈልጉ ሰነዶች፣ ጽ/ቤቶች እና የሥራ ሰዓቶች መመሪያ።
+template: splash
+hero:
+  tagline: ወደ አራዳ ክፍለ ከተማ ወይም ወደ ወረዳዎ ጽ/ቤት ከመሄድዎ በፊት የሚያስተናግደውን ጽ/ቤት፣ የሚያስፈልጉ ሰነዶችን እና የሥራ ሰዓትን ይመልከቱ።
+  image:
+    file: ../../../images/icon.svg
+  actions:
+    - text: መግቢያ እና አጠቃላይ መመሪያ
+      link: /am/guides/getting-started/
+      icon: right-arrow
+      variant: primary
+    - text: ሁሉንም አገልግሎቶች ይመልከቱ
+      link: /am/services/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## ዋና ዋና የአገልግሎት መመሪያዎች
+
+<CardGrid>
+  <LinkCard
+    title="መግቢያ እና አጠቃላይ መመሪያ"
+    description="የሥራ ሰዓቶች፣ የወረዳ እና የክፍለ ከተማ አገልግሎቶች ልዩነት እና አጠቃላይ ዝግጅት።"
+    href="/am/guides/getting-started/"
+  />
+  <LinkCard
+    title="የነዋሪነት መታወቂያ እና የሲቪል ምዝገባ"
+    description="የልደት፣ የጋብቻ፣ የሞት ምዝገባ እና የነዋሪነት መታወቂያ አሰጣጥና እድሳት።"
+    href="/am/guides/residency-id/"
+  />
+  <LinkCard
+    title="የንግድ ፈቃድ እና ምዝገባ"
+    description="አዲስ የንግድ ፈቃድ፣ እድሳት እና የንግድ ቦታ ማረጋገጫ።"
+    href="/am/guides/trade-licence/"
+  />
+  <LinkCard
+    title="የመሬት እና የግንባታ ፈቃድ"
+    description="የግንባታ ፈቃድ፣ የመሬት አስተዳደር እና ከይዞታ ማረጋገጫ ጋር የተያያዙ አገልግሎቶች።"
+    href="/am/guides/building-permit/"
+  />
+</CardGrid>

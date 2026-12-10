@@ -1,122 +1,192 @@
 ---
-// Import the necessary dependencies.
 import AuthBtn from '@components/ui/buttons/AuthBtn.astro';
 import ContactIconBlock from '@components/ui/blocks/ContactIconBlock.astro';
 import TextInput from '@components/ui/forms/input/TextInput.astro';
-import EmailContactInput from '@components/ui/forms/input/EmailContactInput.astro';
-import PhoneInput from '@components/ui/forms/input/PhoneInput.astro';
 import TextAreaInput from '@components/ui/forms/input/TextAreaInput.astro';
 import Icon from '@components/ui/icons/Icon.astro';
+import { getLangFromUrl, t } from '@utils/i18n';
 
-// Define the variables that will be used in this component
-const title: string = 'Contact us';
-const subTitle: string =
-  "Have questions or want to discuss a project? Reach out, and let's craft the perfect solution with our tools and services.";
-const formTitle: string = 'Fill in the form below';
-const formSubTitle: string = "We'll get back to you in 1-2 business days.";
+const lang = getLangFromUrl(Astro.url);
+const title = t(lang, 'contact.title');
+const subTitle = t(lang, 'contact.subtitle');
+const formTitle = t(lang, 'contactPage.formTitle');
+const formSubTitle = t(lang, 'contactPage.formSubtitle');
+const validationError = t(lang, 'contactPage.validationError');
+const sentMsg = t(lang, 'contact.form.sent');
+const mapTitle = t(lang, 'aria.mapTitle');
 ---
 
-{/* Contact Us */}
 <section class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
   <div class="mx-auto max-w-2xl lg:max-w-5xl">
     <div class="text-center">
       <h1
-        class="text-2xl font-bold tracking-tight text-balance text-neutral-800 md:text-4xl md:leading-tight dark:text-neutral-200"
+        class="text-3xl font-bold tracking-tight text-balance text-neutral-900 md:text-4xl md:leading-tight dark:text-neutral-100"
       >
         {title}
       </h1>
-      <p class="mt-1 text-pretty text-neutral-600 dark:text-neutral-400">
+      <p class="mt-2 text-pretty text-neutral-600 dark:text-neutral-400">
         {subTitle}
       </p>
     </div>
 
-    <div class="mt-12 grid items-center gap-6 lg:grid-cols-2 lg:gap-16">
-      <div class="flex flex-col rounded-xl p-4 sm:p-6 lg:p-8">
+    <div class="mt-12 grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
+      <div
+        class="flex flex-col rounded-2xl border border-neutral-300/80 bg-neutral-100/70 p-5 sm:p-7 lg:p-8 dark:border-neutral-700 dark:bg-neutral-800/70"
+      >
         <h2
-          class="mb-8 text-xl font-bold text-neutral-700 dark:text-neutral-300"
+          class="mb-2 text-xl font-bold text-neutral-800 dark:text-neutral-100"
         >
           {formTitle}
         </h2>
-        {
-          /* Form for user input with various input fields.-->
-        {/* Each field utilizes a different input component for the specific type of input (text, email, phone, and textarea)*/
-        }
-        <form>
+        <p class="mb-6 text-sm text-neutral-600 dark:text-neutral-400">
+          {formSubTitle}
+        </p>
+
+        <form id="arada-contact-form" novalidate data-error-msg={validationError} data-sent-msg={sentMsg}>
           <div class="grid gap-4">
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <TextInput
-                id="hs-firstname-contacts"
-                label="First Name"
-                name="hs-firstname-contacts"
-              />
-              <TextInput
-                id="hs-lastname-contacts"
-                label="Last Name"
-                name="hs-lastname-contacts"
-              />
-            </div>
-            <EmailContactInput id="hs-email-contacts" />
-            <PhoneInput id="hs-phone-number" />
+            <TextInput
+              id="contact-name"
+              name="name"
+              label={t(lang, 'contact.form.name')}
+              required={true}
+            />
+            <TextInput
+              id="contact-email"
+              name="email"
+              label={t(lang, 'contact.form.email')}
+              required={true}
+            />
+            <TextInput
+              id="contact-subject"
+              name="subject"
+              label={t(lang, 'contact.form.subject')}
+              required={true}
+            />
             <TextAreaInput
-              id="hs-about-contacts"
-              label="Details"
-              name="hs-about-contacts"
+              id="contact-message"
+              name="message"
+              label={t(lang, 'contact.form.message')}
+              required={true}
             />
           </div>
 
-          <div class="mt-4 grid">
-            <AuthBtn title="Send Message" />
+          <div
+            id="contact-form-feedback"
+            role="status"
+            aria-live="polite"
+            class="mt-4 hidden rounded-lg px-4 py-3 text-sm font-medium"
+          >
           </div>
 
-          <div class="mt-3 text-center">
-            <p class="text-sm text-neutral-600 dark:text-neutral-400">
-              {formSubTitle}
-            </p>
+          <div class="mt-5 grid">
+            <AuthBtn title={t(lang, 'contact.form.send')} />
           </div>
+
+          <p class="mt-3 text-center text-xs text-neutral-600 dark:text-neutral-400">
+            {t(lang, 'contactPage.demoNote')}
+          </p>
         </form>
       </div>
 
-      {
-        /*ContactIconBlocks are used to display different methods of contacting, including visiting office, email, browsing knowledgebase, and FAQ.*/
-      }
-      <div class="divide-y divide-neutral-300 dark:divide-neutral-700">
-        <ContactIconBlock
-          heading="Knowledgebase"
-          content="Browse through all of our knowledgebase articles."
-          isLinkVisible={true}
-          linkTitle="Visit guides & tutorials"
-          linkURL="#"
-          isArrowVisible={true}
-          ><Icon name="question" />
-        </ContactIconBlock>
+      <div class="space-y-6">
+        <div class="divide-y divide-neutral-300 dark:divide-neutral-700">
+          <ContactIconBlock
+            heading={t(lang, 'contactPage.addressLabel')}
+            content={t(lang, 'contact.address')}
+          >
+            <Icon name="mapPin" />
+          </ContactIconBlock>
 
-        <ContactIconBlock
-          heading="FAQ"
-          content="Explore our FAQ for quick, clear answers to common queries."
-          isLinkVisible={true}
-          linkTitle="Visit FAQ"
-          linkURL="#"
-          isArrowVisible={true}
-          ><Icon name="chatBubble" />
-        </ContactIconBlock>
+          <ContactIconBlock
+            heading={t(lang, 'contactPage.phoneLabel')}
+            content={t(lang, 'contact.phone')}
+          >
+            <Icon name="phone" />
+          </ContactIconBlock>
 
-        <ContactIconBlock
-          heading="Visit our office"
-          content="UK ScrewFast"
-          isAddressVisible={true}
-          addressContent="72 Union Terrace, E10 4PE London"
-          ><Icon name="mapPin" />
-        </ContactIconBlock>
+          <ContactIconBlock
+            heading={t(lang, 'contactPage.emailLabel')}
+            content={t(lang, 'contact.email')}
+          >
+            <Icon name="envelopeOpen" />
+          </ContactIconBlock>
 
-        <ContactIconBlock
-          heading="Contact us by email"
-          content="Prefer the written word? Drop us an email at"
-          isLinkVisible={true}
-          linkTitle="support@screwfast.uk"
-          linkURL="#"
-          ><Icon name="envelopeOpen" />
-        </ContactIconBlock>
+          <ContactIconBlock
+            heading={t(lang, 'contactPage.hoursLabel')}
+            content={t(lang, 'contact.hours')}
+          >
+            <Icon name="clock" />
+          </ContactIconBlock>
+        </div>
+
+        <div
+          class="overflow-hidden rounded-2xl border border-neutral-300 dark:border-neutral-700"
+        >
+          <div
+            class="border-b border-neutral-300 bg-neutral-100 px-4 py-3 dark:border-neutral-700 dark:bg-neutral-800"
+          >
+            <h2 class="text-sm font-bold text-neutral-800 dark:text-neutral-200">
+              {t(lang, 'contactPage.mapHeading')}
+            </h2>
+            <p class="text-xs text-neutral-600 dark:text-neutral-400">
+              {t(lang, 'contactPage.mapCaption')}
+            </p>
+          </div>
+          <iframe
+            title={mapTitle}
+            class="h-64 w-full border-0"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=38.7420%2C9.0280%2C38.7620%2C9.0420&layer=mapnik&marker=9.035%2C38.752"
+          ></iframe>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  const form = document.getElementById('arada-contact-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('contact-form-feedback');
+
+  if (form && feedback) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = (form.querySelector('#contact-name') as HTMLInputElement)?.value.trim();
+      const email = (form.querySelector('#contact-email') as HTMLInputElement)?.value.trim();
+      const subject = (form.querySelector('#contact-subject') as HTMLInputElement)?.value.trim();
+      const message = (form.querySelector('#contact-message') as HTMLTextAreaElement)?.value.trim();
+
+      feedback.classList.remove(
+        'hidden',
+        'bg-red-100',
+        'text-red-800',
+        'dark:bg-red-900/40',
+        'dark:text-red-200',
+        'bg-teal-100',
+        'text-teal-900',
+        'dark:bg-teal-900/50',
+        'dark:text-teal-200'
+      );
+
+      if (!name || !email || !subject || !message) {
+        feedback.textContent = form.dataset.errorMsg || '';
+        feedback.classList.add(
+          'bg-red-100',
+          'text-red-800',
+          'dark:bg-red-900/40',
+          'dark:text-red-200'
+        );
+        return;
+      }
+
+      feedback.textContent = form.dataset.sentMsg || '';
+      feedback.classList.add(
+        'bg-teal-100',
+        'text-teal-900',
+        'dark:bg-teal-900/50',
+        'dark:text-teal-200'
+      );
+      form.reset();
+    });
+  }
+</script>

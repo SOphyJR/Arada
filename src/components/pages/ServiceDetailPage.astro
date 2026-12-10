@@ -1,0 +1,132 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import PrimaryCTA from '@components/ui/buttons/PrimaryCTA.astro';
+import SecondaryCTA from '@components/ui/buttons/SecondaryCTA.astro';
+import Icon from '@components/ui/icons/Icon.astro';
+import { Image } from 'astro:assets';
+import { getLocalizedSite } from '@data/constants';
+import { getLocalizedPath, t, type Lang } from '@utils/i18n';
+import type { ServiceDetail } from '@data/servicesData';
+
+interface Props {
+  lang: Lang;
+  service: ServiceDetail;
+}
+
+const { lang, service } = Astro.props;
+const siteData = getLocalizedSite(lang);
+const pageTitle = `${service.title} | ${siteData.title}`;
+---
+
+<MainLayout
+  lang={lang}
+  title={pageTitle}
+  customDescription={service.text}
+  customOgTitle={pageTitle}
+>
+  <section
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+  >
+    <div class="mb-6">
+      <a
+        href={getLocalizedPath('/services', lang)}
+        class="inline-flex items-center gap-x-1.5 text-sm font-semibold text-teal-700 hover:underline dark:text-gold-400"
+      >
+        ← {t(lang, 'servicesPage.backLink')}
+      </a>
+    </div>
+
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-700/10 dark:bg-gold-400/10">
+          <Icon name={service.icon} />
+        </div>
+        <h1
+          class="text-3xl font-bold tracking-tight text-balance text-neutral-900 sm:text-4xl lg:text-5xl dark:text-neutral-100"
+        >
+          {service.title}
+        </h1>
+        <p class="mt-4 text-lg text-pretty text-neutral-700 dark:text-neutral-300">
+          {service.text}
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <PrimaryCTA
+            title={t(lang, 'servicesPage.contactCta')}
+            url={getLocalizedPath('/contact', lang)}
+          />
+          {
+            service.guidePath && (
+              <SecondaryCTA
+                title={t(lang, 'servicesPage.guideLink')}
+                url={service.guidePath}
+              />
+            )
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-2xl shadow-lg">
+          <Image
+            src={service.mainImage}
+            alt={service.imageAlt}
+            class="aspect-16/10 h-full w-full object-cover"
+            draggable="false"
+            loading="eager"
+            format="avif"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-12">
+      <div
+        class="rounded-2xl border border-neutral-300 bg-neutral-100/80 p-6 sm:p-8 lg:col-span-7 dark:border-neutral-700 dark:bg-neutral-800/70"
+      >
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">
+          {t(lang, 'servicesPage.whatToBring')}
+        </h2>
+        <ul class="mt-5 space-y-3.5">
+          {
+            service.whatToBring.map(item => (
+              <li class="flex items-start gap-3">
+                <Icon name="checkCircle" />
+                <span class="text-neutral-700 dark:text-neutral-300">
+                  {item}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 border-t border-neutral-300 pt-4 text-xs text-neutral-600 dark:border-neutral-700 dark:text-neutral-400">
+          {t(lang, 'servicesPage.disclaimer')}
+        </p>
+      </div>
+
+      <div class="space-y-5 lg:col-span-5">
+        <div
+          class="rounded-2xl border border-neutral-300 bg-neutral-100/80 p-6 dark:border-neutral-700 dark:bg-neutral-800/70"
+        >
+          <p class="text-xs font-bold tracking-wider text-teal-700 uppercase dark:text-gold-400">
+            {t(lang, 'servicesPage.officeLabel')}
+          </p>
+          <p class="mt-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+            {service.office}
+          </p>
+        </div>
+
+        <div
+          class="rounded-2xl border border-neutral-300 bg-neutral-100/80 p-6 dark:border-neutral-700 dark:bg-neutral-800/70"
+        >
+          <p class="text-xs font-bold tracking-wider text-teal-700 uppercase dark:text-gold-400">
+            {t(lang, 'servicesPage.hoursLabel')}
+          </p>
+          <p class="mt-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+            {service.hours}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

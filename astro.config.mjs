@@ -6,13 +6,6 @@ import mdx from '@astrojs/mdx';
 
 export default defineConfig({
   site: 'https://arada.addisababa.gov.et',
-  i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'am'],
-    routing: {
-      prefixDefaultLocale: false,
-    },
-  },
   prefetch: true,
   integrations: [
     sitemap({
