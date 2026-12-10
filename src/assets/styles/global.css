@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/noto-sans-ethiopic';
+@import '@fontsource-variable/noto-serif-ethiopic';
 
 /* Preline UI */
 @source '../../../node_modules/preline/dist/*.js';
@@ -123,5 +125,48 @@
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+/* Amharic (Ethiopic) typography rules */
+html:lang(am) body {
+  font-family:
+    'Noto Sans Ethiopic Variable', 'Noto Sans Ethiopic', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+html:lang(am) :is(h1, h2, h3, h4, h5, h6) {
+  font-family:
+    'Noto Serif Ethiopic Variable', 'Noto Serif Ethiopic',
+    'Noto Sans Ethiopic Variable', 'Noto Sans Ethiopic', serif;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+html:lang(am) * {
+  letter-spacing: 0 !important;
+}
+
+html:lang(am) .hero-heading {
+  font-size: clamp(1.75rem, 4.8vw + 0.5rem, 3.25rem);
+  line-height: 1.35;
+}
+
+html:lang(am) :is(nav a, button, .btn-wrap-safe) {
+  overflow-wrap: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
