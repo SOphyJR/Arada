@@ -1,10 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" role="img" aria-label="Arada Sub-City Administration">
-  <g>
-    <rect x="2" y="4" width="56" height="56" rx="14" fill="#0E5E66"/>
-    <path d="M14 50 L30 14 L46 50" fill="none" stroke="#F3F1EA" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M21 38 Q30 28 39 38" fill="none" stroke="#E2A93B" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="30" cy="14" r="3.5" fill="#E2A93B"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="160" viewBox="0 0 720 160" role="img" aria-labelledby="title desc">
+  <title id="title">Arada Sub City Administration</title>
+  <desc id="desc">Blue civic building emblem with Arada Sub City Administration wordmark.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B4B91"/>
+      <stop offset="1" stop-color="#073875"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem -->
+  <rect x="8" y="8" width="144" height="144" rx="30" fill="url(#blue)"/>
+  <rect x="16" y="16" width="128" height="128" rx="24" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity=".95"/>
+  <!-- Central tower -->
+  <path d="M69 31 L83 31 L87 82 L65 82 Z" fill="#FFFFFF"/>
+  <path d="M74 39 L78 39 L80 78 L72 78 Z" fill="#0B4B91"/>
+  <path d="M63 31 H89 V38 H63 Z" fill="#FFFFFF"/>
+  <path d="M76 22 L84 30 H68 Z" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Main building silhouette -->
+  <path d="M24 83 Q24 77 30 77 H62 V84 H90 V77 H122 Q128 77 128 83 L132 119 H20 Z" fill="#FFFFFF"/>
+  <!-- Wings and central facade divisions -->
+  <path d="M29 85 H59 V114 H25 Z M93 85 H123 L127 114 H93 Z" fill="none" stroke="#0B4B91" stroke-width="2.5"/>
+  <path d="M63 85 H89 V114 H63 Z" fill="#0B4B91"/>
+  <!-- Windows -->
+  <g stroke="#0B4B91" stroke-width="2" fill="none">
+    <path d="M33 88 V110 M40 87 V111 M47 87 V112 M54 86 V113 M98 86 V113 M105 87 V112 M112 87 V111 M119 88 V110"/>
+    <path d="M30 96 H58 M96 96 H124 M30 104 H58 M96 104 H124"/>
+    <path d="M66 90 H86 M66 97 H86 M66 104 H86 M72 86 V112 M79 86 V112"/>
   </g>
-  <text x="70" y="30" font-family="Inter, 'Noto Sans Ethiopic', sans-serif" font-size="22" font-weight="700" fill="#1F2A2E">Arada</text>
-  <text x="70" y="52" font-family="'Noto Sans Ethiopic', sans-serif" font-size="16" font-weight="600" fill="#0E5E66">አራዳ ክፍለ ከተማ</text>
+  <path d="M18 121 H134" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <!-- Wordmark -->
+  <text x="180" y="69" fill="#0A3F7D" font-family="Arial, sans-serif" font-size="37" font-weight="700" letter-spacing="-.7">Arada Sub City</text>
+  <text x="182" y="101" fill="#0A3F7D" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="3.2">ADMINISTRATION</text>
+  <text x="182" y="130" fill="#456B91" font-family="'Noto Sans Ethiopic', 'Nyala', sans-serif" font-size="18">አራዳ ክፍለ ከተማ አስተዳደር</text>
 </svg>

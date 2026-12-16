@@ -3,6 +3,12 @@ import { languages } from '@utils/ui';
 import { getLangFromUrl, getLocalizedPath, t } from '@utils/i18n';
 import Icon from './icons/Icon.astro';
 
+const { id = 'lang-picker' } = Astro.props;
+
+interface Props {
+  id?: string;
+}
+
 const currentLang = getLangFromUrl(Astro.url);
 const currentPath = Astro.url.pathname;
 const changeLanguageLabel = t(currentLang, 'aria.changeLanguage');
@@ -10,13 +16,13 @@ const changeLanguageLabel = t(currentLang, 'aria.changeLanguage');
 
 <div class="hs-dropdown relative inline-flex">
   <button
-    id="hs-dropdown-default"
+    id={id}
     type="button"
-    aria-label={changeLanguageLabel}
     title={changeLanguageLabel}
     class="hs-dropdown-toggle inline-flex items-center gap-x-1.5 rounded-lg px-2 py-1.5 text-sm font-medium text-neutral-700 ring-teal-700 outline-hidden transition duration-300 hover:bg-neutral-200 hover:text-teal-700 focus-visible:ring-2 dark:border-neutral-700 dark:text-neutral-300 dark:ring-gold-400 dark:hover:bg-neutral-700 dark:hover:text-gold-400 dark:focus:outline-hidden"
   >
     <Icon name="earth" />
+    <span class="sr-only">{changeLanguageLabel}: </span>
     <span class="text-xs font-semibold uppercase tracking-wide">
       {currentLang === 'am' ? 'አማ' : 'EN'}
     </span>
@@ -36,7 +42,7 @@ const changeLanguageLabel = t(currentLang, 'aria.changeLanguage');
 
   <div
     class="hs-dropdown-menu duration hs-dropdown-open:opacity-100 top-[98%]! left-auto! right-0! mt-2 hidden min-w-[8.5rem] transform-none! rounded-lg bg-neutral-50 p-2 opacity-0 shadow-md transition-[opacity,margin] before:absolute before:start-0 before:-top-4 before:h-4 before:w-full after:absolute after:start-0 after:-bottom-4 after:h-4 after:w-full dark:divide-neutral-700 dark:border dark:border-neutral-700 dark:bg-neutral-800"
-    aria-labelledby="hs-dropdown-default"
+    aria-labelledby={id}
   >
     {
       Object.entries(languages).map(([lang, label]) => {

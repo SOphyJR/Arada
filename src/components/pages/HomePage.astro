@@ -80,7 +80,7 @@ const heroTitle =
             href={getLocalizedPath('/about', lang)}
             class="inline-flex items-center gap-x-1.5 font-semibold text-teal-700 hover:underline dark:text-gold-400"
           >
-            {t(lang, 'home.readMore')}
+            {t(lang, 'home.aboutReadMore')}
             <Icon name="arrowRightStatic" />
           </a>
         </div>
@@ -94,6 +94,9 @@ const heroTitle =
               alt={t(lang, 'home.heritageTab1Alt')}
               class="aspect-4/3 h-full w-full object-cover"
               draggable="false"
+              loading="lazy"
+              widths={[400, 700]}
+              sizes="(max-width: 1024px) 45vw, 320px"
               format="avif"
             />
           </div>
@@ -103,6 +106,9 @@ const heroTitle =
               alt={t(lang, 'home.serviceHallAlt')}
               class="aspect-4/3 h-full w-full object-cover"
               draggable="false"
+              loading="lazy"
+              widths={[400, 700]}
+              sizes="(max-width: 1024px) 45vw, 320px"
               format="avif"
             />
           </div>
@@ -132,7 +138,7 @@ const heroTitle =
         {
           data.stats.map(stat => (
             <div class="rounded-xl bg-neutral-50 p-5 text-center shadow-2xs dark:bg-neutral-900/60">
-              <p class="text-3xl font-extrabold text-teal-700 sm:text-4xl dark:text-gold-400">
+              <p class="text-2xl font-extrabold text-teal-700 sm:text-3xl lg:text-4xl dark:text-gold-400">
                 {stat.value}
               </p>
               <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
@@ -200,7 +206,8 @@ const heroTitle =
   </section>
 
   {/* Interactive Heritage & Digital Band (Tabbed Highlights) */}
-  <FeaturesNavs
+  <div class="cv-auto">
+    <FeaturesNavs
     title={t(lang, 'home.heritageSectionTitle')}
     tabs={[
       {
@@ -228,10 +235,11 @@ const heroTitle =
       },
     ]}
   />
+  </div>
 
   {/* Digital Services (Featured Arada Digaf Card) */}
   <section
-    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+    class="cv-auto mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
   >
     <div class="mx-auto mb-10 max-w-2xl text-center">
       <h2
@@ -317,7 +325,7 @@ const heroTitle =
 
   {/* Heritage of Arada (6 Landmarks) */}
   <section
-    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+    class="cv-auto mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
   >
     <div class="mx-auto mb-10 max-w-2xl text-center">
       <h2
@@ -349,7 +357,7 @@ const heroTitle =
 
   {/* Latest News (3 Posts) */}
   <section
-    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+    class="cv-auto mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
   >
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
@@ -387,6 +395,9 @@ const heroTitle =
                   alt={entry.data.cardImageAlt}
                   class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   draggable="false"
+                  loading="lazy"
+                  widths={[400, 720]}
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   format="avif"
                 />
               </div>
@@ -415,17 +426,21 @@ const heroTitle =
   </section>
 
   {/* FAQ Accordion */}
-  <FAQ
-    title={data.faq.title}
-    subTitle={t(lang, 'home.faqSubtitle')}
-    items={data.faq.items}
-  />
+  <div class="cv-auto">
+    <FAQ
+      title={data.faq.title}
+      subTitle={t(lang, 'home.faqSubtitle')}
+      items={data.faq.items}
+    />
+  </div>
 
   {/* Bottom Contact CTA Band */}
-  <HeroSectionAlt
-    title={t(lang, 'home.ctaTitle')}
-    subTitle={t(lang, 'home.ctaSubtitle')}
-    btnTitle={t(lang, 'home.ctaButton')}
-    url={getLocalizedPath('/contact', lang)}
-  />
+  <div class="cv-auto">
+    <HeroSectionAlt
+      title={t(lang, 'home.ctaTitle')}
+      subTitle={t(lang, 'home.ctaSubtitle')}
+      btnTitle={t(lang, 'home.ctaButton')}
+      url={getLocalizedPath('/contact', lang)}
+    />
+  </div>
 </MainLayout>

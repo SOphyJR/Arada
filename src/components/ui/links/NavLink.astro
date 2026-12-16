@@ -20,7 +20,7 @@ const isActive = isHome
   href={url}
   data-astro-prefetch
   aria-current={isActive ? 'page' : undefined}
-  class={`rounded-lg px-1 py-1 text-base font-medium ring-teal-700 outline-hidden transition focus-visible:ring-3 md:py-3 md:text-sm 2xl:text-base dark:ring-gold-400 dark:focus:outline-hidden ${
+  class={`rounded-lg px-1 py-1 text-base font-medium whitespace-nowrap ring-teal-700 outline-hidden transition focus-visible:ring-3 md:py-3 md:text-[13px] lg:text-sm 2xl:text-base dark:ring-gold-400 dark:focus:outline-hidden ${
     isActive
       ? 'font-semibold text-teal-700 dark:text-gold-400'
       : 'text-neutral-700 hover:text-teal-700 dark:text-neutral-300 dark:hover:text-gold-300'

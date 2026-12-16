@@ -1,6 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#0E5E66"/>
-  <path d="M14 52 L32 12 L50 52" fill="none" stroke="#F3F1EA" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M22 39 Q32 28 42 39" fill="none" stroke="#E2A93B" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="32" cy="12" r="4" fill="#E2A93B"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Arada Sub City Administration</title>
+  <desc id="desc">White line-art civic building and tower on a deep blue rounded-square background.</desc>
+  <rect width="512" height="512" rx="112" fill="#08468F"/>
+  <rect x="22" y="22" width="468" height="468" rx="96" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+
+  <!-- Central tower -->
+  <path d="M239 185 L246 102 L231 88 L256 62 L281 88 L266 102 L273 185 Z" fill="#FFFFFF"/>
+  <path d="M256 74 L270 88 L256 96 L242 88 Z" fill="#08468F" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M251 111 L261 111 L265 185 L247 185 Z" fill="#08468F"/>
+  <path d="M255 119 L257 119 L260 177 L252 177 Z" fill="#FFFFFF" opacity=".95"/>
+  <path d="M225 119 H287 V137 H225 Z" fill="#FFFFFF"/>
+  <path d="M233 124 H279 V132 H233 Z" fill="#08468F"/>
+
+  <!-- Main government building silhouette -->
+  <path d="M88 224 Q88 211 102 209 L175 201 V183 Q175 168 191 168 H321 Q337 168 337 183 V201 L410 209 Q424 211 424 224 V356 H88 Z" fill="#FFFFFF"/>
+
+  <!-- Roofline and upper windows -->
+  <rect x="188" y="184" width="136" height="15" rx="2" fill="#08468F"/>
+  <g fill="#FFFFFF">
+    <rect x="197" y="187" width="13" height="9"/><rect x="216" y="187" width="13" height="9"/>
+    <rect x="235" y="187" width="13" height="9"/><rect x="264" y="187" width="13" height="9"/>
+    <rect x="283" y="187" width="13" height="9"/><rect x="302" y="187" width="13" height="9"/>
+  </g>
+
+  <!-- Left wing window panels -->
+  <path d="M111 229 L173 221 V329 L111 345 Z" fill="#08468F"/>
+  <g stroke="#FFFFFF" stroke-width="4" fill="none">
+    <path d="M120 233 V338 M132 231 V335 M144 229 V332 M156 227 V330 M168 225 V327"/>
+    <path d="M115 250 L171 243 M113 280 L171 272 M112 310 L171 301"/>
+  </g>
+
+  <!-- Right wing window panels -->
+  <path d="M339 221 L401 229 V345 L339 329 Z" fill="#08468F"/>
+  <g stroke="#FFFFFF" stroke-width="4" fill="none">
+    <path d="M344 225 V327 M356 227 V330 M368 229 V332 M380 231 V335 M392 233 V338"/>
+    <path d="M341 243 L397 250 M341 272 L399 280 M341 301 L400 310"/>
+  </g>
+
+  <!-- Inner facade blocks -->
+  <rect x="177" y="215" width="62" height="116" fill="#08468F"/>
+  <rect x="273" y="215" width="62" height="116" fill="#08468F"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="3">
+    <path d="M184 224 H232 M184 237 H232 M184 250 H232 M184 263 H232 M184 276 H232 M184 289 H232 M184 302 H232 M184 315 H232"/>
+    <path d="M280 224 H328 M280 237 H328 M280 250 H328 M280 263 H328 M280 276 H328 M280 289 H328 M280 302 H328 M280 315 H328"/>
+    <path d="M190 218 V328 M201 218 V328 M212 218 V328 M223 218 V328 M286 218 V328 M297 218 V328 M308 218 V328 M319 218 V328"/>
+  </g>
+
+  <!-- Small end windows -->
+  <rect x="94" y="249" width="12" height="75" fill="#08468F"/>
+  <rect x="406" y="249" width="12" height="75" fill="#08468F"/>
+  <g stroke="#FFFFFF" stroke-width="3">
+    <path d="M98 254 V319 M102 254 V319 M94 272 H106 M94 294 H106 M94 315 H106"/>
+    <path d="M410 254 V319 M414 254 V319 M406 272 H418 M406 294 H418 M406 315 H418"/>
+  </g>
+
+  <!-- Base and central tower detail -->
+  <path d="M82 357 H430" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <path d="M244 185 H268 V330 H244 Z" fill="#08468F"/>
+  <path d="M250 194 H262 V319 H250 Z" fill="#FFFFFF"/>
+  <path d="M246 230 H266 M246 270 H266" stroke="#08468F" stroke-width="4"/>
 </svg>

@@ -75,9 +75,12 @@ interface Props {
           <Image
             src={src}
             alt={alt}
+            widths={[400, 640, 960]}
+            sizes="(max-width: 768px) 92vw, 600px"
             class="h-full w-full object-cover object-center"
             draggable="false"
             loading="eager"
+            fetchpriority="high"
             format="avif"
           />
         )

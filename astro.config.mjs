@@ -6,7 +6,9 @@ import mdx from '@astrojs/mdx';
 
 export default defineConfig({
   site: 'https://arada.addisababa.gov.et',
-  prefetch: true,
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [
     sitemap({
       i18n: {
@@ -81,9 +83,6 @@ export default defineConfig({
     }),
     mdx(),
   ],
-  experimental: {
-    clientPrerender: true,
-  },
   vite: {
     plugins: [tailwindcss()],
   },

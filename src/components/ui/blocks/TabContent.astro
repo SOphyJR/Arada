@@ -46,9 +46,12 @@ This is the full example:
   <Image
     src={src}
     alt={alt}
+    widths={[400, 640]}
+    sizes="(max-width: 1024px) 92vw, 560px"
     class={secondClass}
     draggable={'false'}
     format={'avif'}
-    loading={'eager'}
+    loading={'lazy'}
+    decoding={'async'}
   />
 </div>

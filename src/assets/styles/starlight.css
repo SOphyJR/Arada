@@ -1,6 +1,7 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/noto-sans-ethiopic';
-@import '@fontsource-variable/noto-serif-ethiopic';
+@import '@fontsource/noto-sans-ethiopic/400.css';
+@import '@fontsource/noto-sans-ethiopic/700.css';
+@import '@fontsource/noto-serif-ethiopic/700.css';
 
 @layer base {
   button:not(:disabled),
@@ -9,24 +10,27 @@
   }
 }
 
+html:lang(am) {
+  --tracking-tight: 0em;
+  --tracking-wide: 0em;
+  --tracking-wider: 0em;
+}
+
 html:lang(am) body {
-  font-family:
-    'Noto Sans Ethiopic Variable', 'Noto Sans Ethiopic', system-ui, sans-serif;
+  font-family: 'Noto Sans Ethiopic', system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.75;
   letter-spacing: 0;
 }
 
 html:lang(am) :is(h1, h2, h3, h4, h5, h6) {
-  font-family:
-    'Noto Serif Ethiopic Variable', 'Noto Serif Ethiopic',
-    'Noto Sans Ethiopic Variable', 'Noto Sans Ethiopic', serif;
+  font-family: 'Noto Serif Ethiopic', 'Noto Sans Ethiopic', serif;
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0;
 }
 
-html:lang(am) * {
+html:lang(am) :is(body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, label, input, textarea) {
   letter-spacing: 0 !important;
 }
 

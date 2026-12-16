@@ -47,7 +47,16 @@ const {
       }
     </script>
     <script>
-      import '@scripts/lenisSmoothScroll.js';
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let loaded = false;
+        const loadLenis = () => {
+          if (loaded) return;
+          loaded = true;
+          import('@scripts/lenisSmoothScroll.js').then(m => m.initSmoothScroll());
+        };
+        window.addEventListener('wheel', loadLenis, { once: true, passive: true });
+        window.addEventListener('touchstart', loadLenis, { once: true, passive: true });
+      }
     </script>
   </head>
   <body
@@ -69,14 +78,12 @@ const {
     </div>
     <FooterSection />
     <script>
-      import 'preline';
-      const init = () =>
-        (
-          window as Window & { HSStaticMethods?: { autoInit?: () => void } }
-        ).HSStaticMethods?.autoInit?.();
-      if (document.readyState === 'loading')
-        document.addEventListener('DOMContentLoaded', init);
-      else init();
+      import { initUIControls } from '@scripts/uiControls.ts';
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initUIControls);
+      } else {
+        initUIControls();
+      }
     </script>
     <style>
       .scrollbar-hide::-webkit-scrollbar {
